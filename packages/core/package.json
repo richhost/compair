@@ -1,0 +1,23 @@
+{
+  "name": "@compair/core",
+  "version": "0.1.0",
+  "description": "Framework-agnostic pure headless compare slider core",
+  "type": "module",
+  "license": "MIT",
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "check": "tsc --noEmit",
+    "lint:pkg": "publint"
+  }
+}

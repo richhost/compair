@@ -1,0 +1,85 @@
+---
+const packages = [
+  { id: "svelte", label: "SVELTE", cmd: "bun add @compair/svelte" },
+  { id: "react", label: "REACT", cmd: "bun add @compair/react" },
+  { id: "vue", label: "VUE", cmd: "bun add @compair/vue" },
+  { id: "solid", label: "SOLID", cmd: "bun add @compair/solid" },
+  { id: "core", label: "CORE", cmd: "bun add @compair/core" },
+];
+---
+
+<div class="install-bar flex w-full max-w-full flex-col border border-[var(--rule-ink)] bg-[var(--paper)] sm:inline-flex sm:w-auto sm:min-w-[460px]">
+  <div class="grid grid-cols-5 border-b border-[var(--rule-ink)] sm:flex">
+    {
+      packages.map((pkg, i) => (
+        <button
+          type="button"
+          data-install-tab={pkg.id}
+          data-cmd={pkg.cmd}
+          aria-pressed={i === 0 ? "true" : "false"}
+          class="install-tab min-h-[38px] border-r border-[var(--rule)] px-1.5 font-mono text-[10px] font-medium tracking-wider transition-colors last:border-r-0 sm:min-h-0 sm:px-3 sm:py-1.5 sm:text-[11px]"
+        >
+          {pkg.label}
+        </button>
+      ))
+    }
+  </div>
+  <div class="flex min-w-0 items-center justify-between gap-3 px-3 py-2 sm:px-3.5 sm:py-2.5">
+    <code data-install-code class="min-w-0 truncate font-mono text-xs text-[var(--ink)]">
+      $ {packages[0]!.cmd}
+    </code>
+    <button
+      type="button"
+      data-install-copy
+      class="min-h-[36px] shrink-0 border border-[var(--rule-ink)] bg-[var(--paper)] px-3 font-mono text-[11px] uppercase tracking-wider text-[var(--ink)] transition-colors hover:bg-[var(--ink)] hover:text-white sm:min-h-0 sm:px-2.5 sm:py-1"
+    >
+      COPY
+    </button>
+  </div>
+</div>
+
+<style>
+  .install-tab {
+    color: var(--ink-muted);
+    background-color: var(--paper);
+  }
+
+  .install-tab:hover {
+    color: var(--ink);
+  }
+
+  .install-tab[aria-pressed="true"] {
+    background-color: var(--ink);
+    color: var(--paper);
+  }
+</style>
+
+<script>
+  document.querySelectorAll(".install-bar").forEach((bar) => {
+    const tabs = bar.querySelectorAll<HTMLButtonElement>("[data-install-tab]");
+    const codeEl = bar.querySelector<HTMLElement>("[data-install-code]");
+    const copyBtn = bar.querySelector<HTMLButtonElement>("[data-install-copy]");
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        tabs.forEach((t) => t.setAttribute("aria-pressed", "false"));
+        tab.setAttribute("aria-pressed", "true");
+        if (codeEl && tab.dataset.cmd) {
+          codeEl.textContent = `$ ${tab.dataset.cmd}`;
+        }
+      });
+    });
+
+    copyBtn?.addEventListener("click", async () => {
+      const raw = codeEl?.textContent?.trim() ?? "";
+      const text = raw.replace(/^\$\s*/, "");
+      if (!text) return;
+      await navigator.clipboard.writeText(text);
+      const prev = copyBtn.textContent;
+      copyBtn.textContent = "COPIED";
+      setTimeout(() => {
+        copyBtn.textContent = prev;
+      }, 1500);
+    });
+  });
+</script>

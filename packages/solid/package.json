@@ -1,0 +1,42 @@
+{
+  "name": "@compair/solid",
+  "version": "0.1.0",
+  "description": "Pure headless Solid 2.0 compare slider compound primitives built on @compair/core",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "browser": "./dist/index.js",
+      "node": "./dist/server.js",
+      "deno": "./dist/server.js",
+      "worker": "./dist/server.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "dependencies": {
+    "@compair/core": "workspace:*"
+  },
+  "peerDependencies": {
+    "solid-js": "^2.0.0",
+    "@solidjs/web": "^2.0.0"
+  },
+  "devDependencies": {
+    "@solidjs/web": "^2.0.5",
+    "solid-js": "^2.0.5",
+    "unplugin-solid": "^3.0.0"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "check": "tsc --noEmit",
+    "lint:pkg": "publint"
+  }
+}

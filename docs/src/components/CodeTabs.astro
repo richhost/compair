@@ -1,0 +1,103 @@
+---
+import { Code } from "astro:components";
+import coreCode from "../../../packages/core/examples/basic.ts?raw";
+import reactCode from "../../../packages/react/examples/basic.tsx?raw";
+import solidCode from "../../../packages/solid/examples/basic.tsx?raw";
+import svelteCode from "../../../packages/svelte/examples/basic.svelte?raw";
+import vueCode from "../../../packages/vue/examples/basic.vue?raw";
+
+const tabs = [
+  { id: "svelte", label: "SVELTE 5", lang: "svelte" as const, code: svelteCode.trim() },
+  { id: "react", label: "REACT", lang: "tsx" as const, code: reactCode.trim() },
+  { id: "vue", label: "VUE 3", lang: "vue" as const, code: vueCode.trim() },
+  { id: "solid", label: "SOLID 2", lang: "tsx" as const, code: solidCode.trim() },
+  { id: "core", label: "VANILLA", lang: "ts" as const, code: coreCode.trim() },
+];
+---
+
+<div class="code-tabs border border-[var(--rule-ink)] bg-[var(--paper)]">
+  <div class="flex items-stretch justify-between border-b border-[var(--rule-ink)] bg-[var(--paper)]">
+    <div class="no-scrollbar flex min-w-0 flex-1 items-stretch overflow-x-auto" role="tablist">
+      {
+        tabs.map((tab, i) => (
+          <button
+            type="button"
+            role="tab"
+            data-code-tab={tab.id}
+            aria-selected={i === 0 ? "true" : "false"}
+            class="code-tab shrink-0 whitespace-nowrap border-r border-[var(--rule)] px-3 py-2.5 font-mono text-[11px] font-medium tracking-wider transition-colors sm:px-3.5 sm:py-2"
+          >
+            {tab.label}
+          </button>
+        ))
+      }
+    </div>
+    <div class="flex shrink-0 items-center gap-3 border-l border-[var(--rule-ink)] px-2.5 sm:px-3">
+      <span class="hidden font-mono text-[11px] text-[var(--ink-muted)] sm:inline">FIG.02</span>
+      <button
+        type="button"
+        data-code-copy
+        class="min-h-[32px] border border-[var(--rule-ink)] bg-[var(--paper)] px-2.5 py-1 font-mono text-[11px] uppercase tracking-wider text-[var(--ink)] transition-colors hover:bg-[var(--ink)] hover:text-white sm:min-h-0"
+      >
+        COPY
+      </button>
+    </div>
+  </div>
+
+  <div>
+    {
+      tabs.map((tab, i) => (
+        <div data-code-panel={tab.id} class={i === 0 ? "block" : "hidden"}>
+          <Code code={tab.code} lang={tab.lang} theme="min-light" />
+        </div>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .code-tab {
+    color: var(--ink-muted);
+    background-color: var(--paper);
+  }
+
+  .code-tab:hover {
+    color: var(--ink);
+  }
+
+  .code-tab[aria-selected="true"] {
+    background-color: var(--ink);
+    color: var(--paper);
+  }
+</style>
+
+<script>
+  document.querySelectorAll(".code-tabs").forEach((container) => {
+    const tabs = container.querySelectorAll<HTMLButtonElement>("[data-code-tab]");
+    const panels = container.querySelectorAll<HTMLElement>("[data-code-panel]");
+    const copyBtn = container.querySelector<HTMLButtonElement>("[data-code-copy]");
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const id = tab.dataset.codeTab;
+        tabs.forEach((t) => t.setAttribute("aria-selected", t === tab ? "true" : "false"));
+        panels.forEach((p) => {
+          p.classList.toggle("hidden", p.dataset.codePanel !== id);
+          p.classList.toggle("block", p.dataset.codePanel === id);
+        });
+      });
+    });
+
+    copyBtn?.addEventListener("click", async () => {
+      const activePanel = container.querySelector<HTMLElement>("[data-code-panel].block");
+      const text = activePanel?.textContent?.trim() ?? "";
+      if (!text) return;
+      await navigator.clipboard.writeText(text);
+      const prev = copyBtn.textContent;
+      copyBtn.textContent = "COPIED";
+      setTimeout(() => {
+        copyBtn.textContent = prev;
+      }, 1500);
+    });
+  });
+</script>

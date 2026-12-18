@@ -1,0 +1,286 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Mona Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root {
+  --paper: #ffffff;
+  --paper-subtle: #fafafa;
+  --paper-muted: #f4f4f5;
+  --ink: #0b0b0b;
+  --ink-body: #3f3f46;
+  --ink-muted: #71717a;
+  --rule: rgba(11, 11, 11, 0.16);
+  --rule-strong: rgba(11, 11, 11, 0.55);
+  --rule-ink: #0b0b0b;
+  --hatch-45: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 4px,
+    rgba(11, 11, 11, 0.22) 4px,
+    rgba(11, 11, 11, 0.22) 5px
+  );
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  background-color: var(--paper);
+  color: var(--ink);
+  overflow-x: clip;
+}
+
+button,
+a,
+input,
+label {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.safe-pb {
+  padding-bottom: max(2rem, env(safe-area-inset-bottom));
+}
+
+code,
+pre,
+kbd {
+  font-family: var(--font-mono);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* Micrographics Calibrated Frame (inward perimeter ticks + diagonal anchor dots) */
+.mg-frame {
+  position: relative;
+  border: 1px solid var(--rule-ink);
+  padding: 10px;
+  background-color: var(--paper);
+  background-image:
+    repeating-linear-gradient(90deg, var(--rule-strong) 0 1px, transparent 1px 16px),
+    repeating-linear-gradient(90deg, var(--rule-strong) 0 1px, transparent 1px 16px),
+    repeating-linear-gradient(0deg, var(--rule-strong) 0 1px, transparent 1px 16px),
+    repeating-linear-gradient(0deg, var(--rule-strong) 0 1px, transparent 1px 16px);
+  background-position: top left, bottom left, top left, top right;
+  background-size: 100% 5px, 100% 5px, 5px 100%, 5px 100%;
+  background-repeat: no-repeat;
+}
+
+.mg-frame::before,
+.mg-frame::after {
+  content: "";
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 9999px;
+  background: var(--ink);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.mg-frame::before {
+  top: -3px;
+  left: -3px;
+}
+
+.mg-frame::after {
+  bottom: -3px;
+  right: -3px;
+}
+
+/* Dimension Callout Line (•——— LABEL ———•) */
+.mg-dim-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.mg-dim-track {
+  flex: 1;
+  height: 1px;
+  background: var(--rule-strong);
+  position: relative;
+}
+
+.mg-dim-track::before {
+  content: "";
+  position: absolute;
+  top: -1.5px;
+  left: 0;
+  width: 4px;
+  height: 4px;
+  border-radius: 9999px;
+  background: var(--ink);
+}
+
+.mg-dim-track--end::before {
+  left: auto;
+  right: 0;
+}
+
+/* Linear Tick Ruler with 45° Slanted End-Ticks */
+.mg-ruler {
+  position: relative;
+  height: 14px;
+  border-top: 1px solid var(--rule-ink);
+  background-image:
+    repeating-linear-gradient(90deg, var(--rule-ink) 0 1px, transparent 1px 40px),
+    repeating-linear-gradient(90deg, var(--rule-strong) 0 1px, transparent 1px 8px);
+  background-size: 100% 8px, 100% 4px;
+  background-position: top left;
+  background-repeat: no-repeat;
+}
+
+.mg-ruler::before,
+.mg-ruler::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  width: 1px;
+  height: 9px;
+  background: var(--ink);
+  transform: rotate(35deg);
+}
+
+.mg-ruler::before {
+  left: 0;
+}
+
+.mg-ruler::after {
+  right: 0;
+}
+
+.mg-ruler-dot {
+  position: absolute;
+  top: -3.5px;
+  left: var(--pos, 50%);
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--ink);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+/* Sharp 0px Range Input */
+.mg-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 28px;
+  background: linear-gradient(var(--ink), var(--ink)) center / 100% 1px no-repeat;
+  outline: none;
+  cursor: pointer;
+}
+
+.mg-range:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.mg-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 10px;
+  height: 14px;
+  background: var(--ink);
+  border: 1px solid var(--paper);
+  outline: 1px solid var(--ink);
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.mg-range::-moz-range-thumb {
+  width: 10px;
+  height: 14px;
+  background: var(--ink);
+  border: 1px solid var(--paper);
+  outline: 1px solid var(--ink);
+  border-radius: 0;
+  cursor: pointer;
+}
+
+@media (pointer: coarse) {
+  .mg-range::-webkit-slider-thumb {
+    width: 14px;
+    height: 20px;
+  }
+
+  .mg-range::-moz-range-thumb {
+    width: 14px;
+    height: 20px;
+  }
+}
+
+@media (max-width: 639px) {
+  .mg-frame {
+    padding: 6px;
+  }
+
+  .mg-dim-line {
+    font-size: 10px;
+    gap: 6px;
+  }
+
+  .astro-code {
+    padding: 0.875rem 1rem;
+    font-size: 0.75rem;
+    line-height: 1.6;
+  }
+}
+
+.mg-hatch {
+  background-image: var(--hatch-45);
+}
+
+.mg-vertical-label {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+/* Shiki code blocks */
+.astro-code {
+  margin: 0;
+  padding: 1.125rem 1.25rem;
+  font-size: 0.8125rem;
+  line-height: 1.65;
+  overflow-x: auto;
+  background-color: var(--paper-subtle) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
