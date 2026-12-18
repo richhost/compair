@@ -4,6 +4,18 @@
   "description": "Pure headless React compare slider compound primitives built on @compair/core",
   "type": "module",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/richhost/compair.git",
+    "directory": "packages/react"
+  },
+  "homepage": "https://github.com/richhost/compair#readme",
+  "bugs": {
+    "url": "https://github.com/richhost/compair/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "files": [
     "dist",
     "README.md"

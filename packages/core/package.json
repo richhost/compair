@@ -4,6 +4,18 @@
   "description": "Framework-agnostic pure headless compare slider core",
   "type": "module",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/richhost/compair.git",
+    "directory": "packages/core"
+  },
+  "homepage": "https://github.com/richhost/compair#readme",
+  "bugs": {
+    "url": "https://github.com/richhost/compair/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "files": [
     "dist",
     "README.md"
