@@ -2,7 +2,12 @@ import { readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
-import ts from "typescript";
+import { API } from "typescript/async";
+import {
+  isIdentifier,
+  isInterfaceDeclaration,
+  isPropertySignatureDeclaration,
+} from "typescript/ast/is";
 import { propsRows } from "../docs/src/data/api.js";
 
 const repoRoot = path.resolve(import.meta.dirname, "..");
@@ -109,26 +114,32 @@ run(
 {
   const typesPath = path.join(repoRoot, "packages", "core", "src", "types.ts");
   const typesSource = readFileSync(typesPath, "utf8");
-  const sf = ts.createSourceFile(
-    typesPath,
-    typesSource,
-    ts.ScriptTarget.Latest,
-    true,
-  );
-
+  const api = new API();
   const coreKeys: string[] = [];
-  sf.forEachChild((node) => {
-    if (
-      ts.isInterfaceDeclaration(node) &&
-      node.name.text === "CompareSliderOptions"
-    ) {
-      for (const member of node.members) {
-        if (ts.isPropertySignature(member) && ts.isIdentifier(member.name)) {
-          coreKeys.push(member.name.text);
+  try {
+    const retained = await api.createSourceFile(typesPath, typesSource);
+    try {
+      for (const node of retained.sourceFile.statements) {
+        if (
+          isInterfaceDeclaration(node) &&
+          node.name.text === "CompareSliderOptions"
+        ) {
+          for (const member of node.members) {
+            if (
+              isPropertySignatureDeclaration(member) &&
+              isIdentifier(member.name)
+            ) {
+              coreKeys.push(member.name.text);
+            }
+          }
         }
       }
+    } finally {
+      await retained.dispose();
     }
-  });
+  } finally {
+    await api.close();
+  }
 
   const docKeys = propsRows.map((row) => row.name);
   const missingInDocs = coreKeys.filter((k) => !docKeys.includes(k));
