@@ -39,6 +39,7 @@ describe("@compair/vue (pure headless compound parts)", () => {
                   { class: "v-after", style: { opacity: "0.8" } },
                   () => h("span", "After"),
                 ),
+                h(Compare.Divider, { class: "v-divider", style: "width: 2px;" }),
                 h(Compare.Handle, { class: "v-handle", style: "width: 4px;" }),
               ],
             },

@@ -31,6 +31,8 @@ export type CompareBeforeProps = SvelteHTMLElements["div"];
 
 export type CompareAfterProps = SvelteHTMLElements["div"];
 
+export type CompareDividerProps = SvelteHTMLElements["div"];
+
 export type CompareHandleProps = Omit<SvelteHTMLElements["div"], "children"> & {
   /** Optional custom handle content receiving the current slider state. */
   children?: Snippet<[CompareSliderState]> | Snippet;

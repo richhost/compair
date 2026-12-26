@@ -1,6 +1,6 @@
 {
   "name": "@compair/solid",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Pure headless Solid 2.0 compare slider compound primitives built on @compair/core",
   "type": "module",
   "license": "MIT",

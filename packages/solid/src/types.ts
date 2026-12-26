@@ -53,6 +53,14 @@ export type CompareAfterProps = Omit<
   style?: StyleInput;
 };
 
+export type CompareDividerProps = Omit<
+  JSX.HTMLAttributes<HTMLDivElement>,
+  "style"
+> & {
+  /** Custom inline style merged onto the divider element. */
+  style?: StyleInput;
+};
+
 export type CompareHandleProps = Omit<
   JSX.HTMLAttributes<HTMLDivElement>,
   "children" | "style"

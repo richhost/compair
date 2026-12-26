@@ -19,6 +19,7 @@
   <Compare.After class="my-after">
     <span>After</span>
   </Compare.After>
+  <Compare.Divider class="my-divider" />
   <Compare.Handle class="my-handle">
     {#snippet children(state)}
       <span data-custom-handle="">{Math.round(state.position)}</span>

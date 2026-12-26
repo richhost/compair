@@ -1,6 +1,6 @@
 {
   "name": "@compair/core",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Framework-agnostic pure headless compare slider core",
   "type": "module",
   "license": "MIT",

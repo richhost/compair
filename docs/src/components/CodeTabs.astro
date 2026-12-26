@@ -7,48 +7,62 @@ import svelteCode from "../../../packages/svelte/examples/basic.svelte?raw";
 import vueCode from "../../../packages/vue/examples/basic.vue?raw";
 
 const tabs = [
-  { id: "svelte", label: "SVELTE 5", lang: "svelte" as const, code: svelteCode.trim() },
-  { id: "react", label: "REACT", lang: "tsx" as const, code: reactCode.trim() },
-  { id: "vue", label: "VUE 3", lang: "vue" as const, code: vueCode.trim() },
-  { id: "solid", label: "SOLID 2", lang: "tsx" as const, code: solidCode.trim() },
-  { id: "core", label: "VANILLA", lang: "ts" as const, code: coreCode.trim() },
+  { id: "svelte", label: "Svelte 5", lang: "svelte" as const, code: svelteCode.trim() },
+  { id: "react", label: "React", lang: "tsx" as const, code: reactCode.trim() },
+  { id: "vue", label: "Vue 3", lang: "vue" as const, code: vueCode.trim() },
+  { id: "solid", label: "Solid 2", lang: "tsx" as const, code: solidCode.trim() },
+  { id: "core", label: "Vanilla JS", lang: "ts" as const, code: coreCode.trim() },
 ];
 ---
 
-<div class="code-tabs border border-[var(--rule-ink)] bg-[var(--paper)]">
-  <div class="flex items-stretch justify-between border-b border-[var(--rule-ink)] bg-[var(--paper)]">
-    <div class="no-scrollbar flex min-w-0 flex-1 items-stretch overflow-x-auto" role="tablist">
+<div
+  class="code-tabs rounded-[22px] bg-white p-2.5 sm:p-3"
+  style="border: 0.5px solid var(--color-line); box-shadow: var(--shadow-card);"
+>
+  <div class="flex items-center justify-between gap-3 px-1 pb-2.5">
+    <div
+      class="no-scrollbar flex min-w-0 flex-1 items-center gap-1 overflow-x-auto"
+      role="tablist"
+      aria-label="Framework examples"
+    >
       {
         tabs.map((tab, i) => (
           <button
             type="button"
             role="tab"
+            id={`code-tab-${tab.id}`}
             data-code-tab={tab.id}
             aria-selected={i === 0 ? "true" : "false"}
-            class="code-tab shrink-0 whitespace-nowrap border-r border-[var(--rule)] px-3 py-2.5 font-mono text-[11px] font-medium tracking-wider transition-colors sm:px-3.5 sm:py-2"
+            tabindex={i === 0 ? 0 : -1}
+            class="code-tab font-ui shrink-0 whitespace-nowrap rounded-full px-3.5 py-1.5 text-[13px] font-semibold transition-colors"
           >
             {tab.label}
           </button>
         ))
       }
     </div>
-    <div class="flex shrink-0 items-center gap-3 border-l border-[var(--rule-ink)] px-2.5 sm:px-3">
-      <span class="hidden font-mono text-[11px] text-[var(--ink-muted)] sm:inline">FIG.02</span>
-      <button
-        type="button"
-        data-code-copy
-        class="min-h-[32px] border border-[var(--rule-ink)] bg-[var(--paper)] px-2.5 py-1 font-mono text-[11px] uppercase tracking-wider text-[var(--ink)] transition-colors hover:bg-[var(--ink)] hover:text-white sm:min-h-0"
-      >
-        COPY
-      </button>
-    </div>
+
+    <button
+      type="button"
+      data-code-copy
+      class="font-ui min-h-[32px] shrink-0 rounded-full bg-[var(--color-surface-alt)] px-3.5 py-1 text-[12px] font-semibold text-[var(--color-ink)] transition-colors hover:bg-[var(--color-action)] hover:text-white"
+      style="border: 0.5px solid var(--color-line);"
+    >
+      Copy
+    </button>
   </div>
 
-  <div>
+  <div class="overflow-hidden rounded-[14px]">
     {
       tabs.map((tab, i) => (
-        <div data-code-panel={tab.id} class={i === 0 ? "block" : "hidden"}>
-          <Code code={tab.code} lang={tab.lang} theme="min-light" />
+        <div
+          role="tabpanel"
+          aria-labelledby={`code-tab-${tab.id}`}
+          data-code-panel={tab.id}
+          hidden={i === 0 ? undefined : "until-found"}
+          tabindex={i === 0 ? 0 : undefined}
+        >
+          <Code code={tab.code} lang={tab.lang} theme="github-light" />
         </div>
       ))
     }
@@ -57,44 +71,76 @@ const tabs = [
 
 <style>
   .code-tab {
-    color: var(--ink-muted);
-    background-color: var(--paper);
+    color: var(--color-ink-soft);
+    background-color: transparent;
   }
 
   .code-tab:hover {
-    color: var(--ink);
+    color: var(--color-ink);
   }
 
   .code-tab[aria-selected="true"] {
-    background-color: var(--ink);
-    color: var(--paper);
+    background-color: var(--color-action);
+    color: #ffffff;
   }
 </style>
 
 <script>
   document.querySelectorAll(".code-tabs").forEach((container) => {
-    const tabs = container.querySelectorAll<HTMLButtonElement>("[data-code-tab]");
-    const panels = container.querySelectorAll<HTMLElement>("[data-code-panel]");
+    const tabs = Array.from(container.querySelectorAll<HTMLButtonElement>("[data-code-tab]"));
+    const panels = Array.from(container.querySelectorAll<HTMLElement>("[data-code-panel]"));
     const copyBtn = container.querySelector<HTMLButtonElement>("[data-code-copy]");
 
-    tabs.forEach((tab) => {
-      tab.addEventListener("click", () => {
-        const id = tab.dataset.codeTab;
-        tabs.forEach((t) => t.setAttribute("aria-selected", t === tab ? "true" : "false"));
-        panels.forEach((p) => {
-          p.classList.toggle("hidden", p.dataset.codePanel !== id);
-          p.classList.toggle("block", p.dataset.codePanel === id);
-        });
+    function activate(tab: HTMLButtonElement, moveFocus = false) {
+      const id = tab.dataset.codeTab;
+      for (const t of tabs) {
+        const selected = t === tab;
+        t.setAttribute("aria-selected", selected ? "true" : "false");
+        t.tabIndex = selected ? 0 : -1;
+      }
+      for (const p of panels) {
+        const active = p.dataset.codePanel === id;
+        if (active) {
+          p.removeAttribute("hidden");
+          p.tabIndex = 0;
+        } else {
+          p.setAttribute("hidden", "until-found");
+          p.removeAttribute("tabindex");
+        }
+      }
+      tab.scrollIntoView({ block: "nearest", inline: "nearest" });
+      if (moveFocus) tab.focus();
+    }
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => activate(tab));
+      tab.addEventListener("keydown", (e) => {
+        let nextIndex = -1;
+        if (e.key === "ArrowRight") nextIndex = (index + 1) % tabs.length;
+        else if (e.key === "ArrowLeft") nextIndex = (index - 1 + tabs.length) % tabs.length;
+        else if (e.key === "Home") nextIndex = 0;
+        else if (e.key === "End") nextIndex = tabs.length - 1;
+        if (nextIndex !== -1) {
+          e.preventDefault();
+          activate(tabs[nextIndex]!, true);
+        }
+      });
+    });
+
+    panels.forEach((panel) => {
+      panel.addEventListener("beforematch", () => {
+        const matchTab = tabs.find((t) => t.dataset.codeTab === panel.dataset.codePanel);
+        if (matchTab) activate(matchTab);
       });
     });
 
     copyBtn?.addEventListener("click", async () => {
-      const activePanel = container.querySelector<HTMLElement>("[data-code-panel].block");
+      const activePanel = panels.find((p) => !p.hasAttribute("hidden"));
       const text = activePanel?.textContent?.trim() ?? "";
       if (!text) return;
       await navigator.clipboard.writeText(text);
       const prev = copyBtn.textContent;
-      copyBtn.textContent = "COPIED";
+      copyBtn.textContent = "Copied!";
       setTimeout(() => {
         copyBtn.textContent = prev;
       }, 1500);

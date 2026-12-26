@@ -2,14 +2,20 @@ export const stylingCss = `[data-compair-root] {
   position: relative;
   overflow: clip;
   aspect-ratio: 16 / 10;
+  /* Optional: keep oversized knobs inside 0% and 100% edges */
+  --handle-inset: 22px;
+}
+
+[data-compair-divider] {
+  width: 2px;
+  background: #174d96;
 }
 
 [data-compair-handle] {
-  width: 2px;
-  background: #0b0b0b;
+  width: 44px;
 }
 
-[data-compair-root][data-dragging] [data-compair-handle] {
+[data-compair-root][data-dragging] [data-compair-divider] {
   width: 3px;
 }
 
@@ -125,29 +131,39 @@ export const dataAttrs = [
     desc: "Applied to the after-layer wrapper (clipped via --position).",
   },
   {
+    attr: "data-compair-divider",
+    el: "Divider",
+    desc: "Applied to the optional unclamped decorative split line (aria-hidden, pointer-events: none).",
+  },
+  {
     attr: "data-compair-handle",
     el: "Handle",
     desc: 'Applied to the draggable separator (role="slider").',
   },
   {
     attr: 'data-orientation="horizontal" | "vertical"',
-    el: "Root / Handle",
+    el: "Root / Handle / Divider",
     desc: "Current split orientation.",
   },
   {
     attr: "data-dragging",
-    el: "Root / Handle",
+    el: "Root / Handle / Divider",
     desc: "Present while a pointer or touch drag is active.",
   },
   {
     attr: "data-disabled",
-    el: "Root / Handle",
+    el: "Root / Handle / Divider",
     desc: "Present when disabled is true.",
   },
   {
     attr: "--position",
     el: "Root (CSS var)",
     desc: "Current percentage value (e.g. 52%) updated in real time.",
+  },
+  {
+    attr: "--handle-inset",
+    el: "Root / Handle (CSS var)",
+    desc: "Optional edge-clamping inset (e.g. 44px) so oversized handle knobs stay inside the container at 0% and 100% while the split reaches full edges.",
   },
 ] as const;
 
@@ -222,4 +238,5 @@ export const quickRules = [
   "Use label=\"...\" on Compare.Root to set the handle's aria-label (or pass aria-label directly on Compare.Handle).",
   "In @compair/core, slider.setOptions(next) replaces the full options object; omitted options reset to defaults.",
   "Set draggable=\"false\" (or draggable={false}) on <img> elements inside Before/After.",
+  "To keep oversized handle knobs inside 0% and 100% edges, render <Compare.Divider /> (unclamped split line) alongside <Compare.Handle /> and set --handle-inset (e.g. half the knob width) on [data-compair-root].",
 ] as const;

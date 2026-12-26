@@ -1,96 +1,83 @@
-# compair — Micrographics Design System
+# compair — Golden-Hour Daylight Sky & Liquid Glass Design System
 
 > Visual specification for `compair` documentation (`docs/`) and interactive bench (`playground/`).
-> Inspired by *Micrographics. Part. IV* — Swiss editorial optical & drafting-table specimen sheets.
+> Atmospheric morning cerulean sky transitioning into a warm golden-peach dawn horizon over `#f4f3f0` stone-neutral canvas, paired with level `#ffffff` cards, `#1c2430` graphite-slate ink, and Liquid Glass circular compare handles.
 
 ## 1. Aesthetic Thesis
 
-- **Achromatic Paper & Ink:** Pure `#FFFFFF` paper, `#0B0B0B` primary ink, zero chromatic accents, zero gradients, zero drop shadows (`box-shadow: none`), and zero blurred glass (`backdrop-filter: none`).
-- **Hierarchy via Line Weight & Whitespace:** Visual structure relies exclusively on 3 stroke weights, generous perimeter breathing room, inverted-ink active states, and 45° diagonal hatching.
-- **Sharp Geometry:** `0px` border-radius across all containers, buttons, inputs, tables, and code blocks. Circular `9999px` geometry is reserved strictly for solid anchor dots, hollow terminal nodes, and radial reticle dials.
+- **Golden-Hour Sky into Stone-Neutral Canvas:** A multi-stop cerulean-to-azure-to-peach `.sky-backdrop` (`#174d96` → `#4c9eeb` → `#fbe6d4` → `#f4f3f0`) with volumetric white clouds (`mix-blend-mode: screen`) scoped to the Header + Hero, dissolving seamlessly into the `#f4f3f0` page canvas.
+- **Graphite-Slate Ink Hierarchy:** Neutral text and hairlines use `#1c2430` across 4 opacity steps (`100%`, `72%`, `54%`, `38%`) instead of pure black.
+- **Level Tactile Geometry:** `20px`–`24px` level cards (`#ffffff`), `16px`–`18px` inner compare viewports, `999px` pill buttons/tabs/badges, `0.5px` slate hairlines (`rgba(28, 36, 48, 0.11)`), and soft ambient elevation.
+- **Liquid Glass & Action Contrast:** Primary pill actions use `#181a1f` (`hover: #000000`) or `#ffffff` (on sky); active accents, badges, and focus rings use `#174d96`; primary compare handles use frosted Liquid Glass (`backdrop-filter: blur(18px) saturate(165%)`) with `<Compare.Divider />` and `--handle-inset` edge clamping.
 
 ## 2. CSS Design Tokens
 
 ```css
 :root {
-  /* Paper & Ink */
-  --paper: #ffffff;
-  --paper-subtle: #fafafa;
-  --paper-muted: #f4f4f5;
-  --ink: #0b0b0b;
-  --ink-body: #3f3f46;
-  --ink-muted: #71717a;
+  /* Surfaces */
+  --color-page: #f4f3f0;
+  --color-surface: #ffffff;
+  --color-surface-alt: #f8f7f4;
 
-  /* Hairlines & Strokes */
-  --rule: rgba(11, 11, 11, 0.16);
-  --rule-strong: rgba(11, 11, 11, 0.55);
-  --rule-ink: #0b0b0b;
-  --stroke-hairline: 1px;
-  --stroke-primary: 1.5px;
-  --stroke-accent: 2.5px;
+  /* Sky & Dawn */
+  --color-sky-deep: #174d96;
+  --color-sky-mid: #4c9eeb;
+  --color-sky-bright: #7ec1f2;
+  --color-dawn-warm: #fbe6d4;
 
-  /* Geometry */
-  --radius-none: 0px;
-  --radius-full: 9999px;
-  --shadow-none: none;
+  /* Graphite-Slate Ink */
+  --color-ink: #1c2430;
+  --color-ink-soft: rgba(28, 36, 48, 0.72);
+  --color-ink-mute: rgba(28, 36, 48, 0.54);
+  --color-ink-faint: rgba(28, 36, 48, 0.38);
 
-  /* Typography */
-  --font-display: "Mona Sans", "Inter", -apple-system, sans-serif;
-  --font-mono: "JetBrains Mono", "IBM Plex Mono", ui-monospace, monospace;
+  /* Hairlines */
+  --color-line: rgba(28, 36, 48, 0.11);
+  --color-line-soft: rgba(28, 36, 48, 0.06);
+  --color-line-strong: rgba(28, 36, 48, 0.22);
 
-  /* 45° Diagonal Hatch */
-  --hatch-45: repeating-linear-gradient(
-    -45deg,
-    transparent,
-    transparent 4px,
-    rgba(11, 11, 11, 0.22) 4px,
-    rgba(11, 11, 11, 0.22) 5px
-  );
+  /* Actions & Status */
+  --color-action: #181a1f;
+  --color-action-hover: #000000;
+  --color-live: #12b76a;
+
+  /* Radii */
+  --radius-pill: 999px;
+  --radius-shell: 30px;
+  --radius-showcase: 24px;
+  --radius-card: 20px;
+  --radius-inner: 16px;
+
+  /* Shadows */
+  --shadow-card: 0 1px 2px 0 rgba(28, 36, 48, 0.06);
+  --shadow-showcase: 0 2px 6px rgba(28, 36, 48, 0.06), 0 16px 40px -22px rgba(28, 36, 48, 0.22);
+  --shadow-pill: 0 4px 36px 0 rgba(15, 45, 96, 0.14);
+  --shadow-float: 0 12px 36px -8px rgba(23, 77, 150, 0.18), 0 2px 6px rgba(28, 36, 48, 0.06);
 }
 ```
 
-## 3. Stroke-Weight Hierarchy
+## 3. Core Visual Primitives
 
-1. **Hairline (`0.75px`–`1px`):** Outer specimen frames, ruler ticks, cardinal crosshairs, dimension lines, table dividers.
-2. **Primary (`1.25px`–`1.75px`):** Core specimen geometry (meshes, concentric harmonics, bezier splines, handle reticles).
-3. **Accent (`2.5px`–`3px`):** Active section top borders, `SLICE` title underline, active handle pointer edges.
+1. **`.sky-backdrop`:** Golden-Hour vertical gradient (`#174d96` 0%, `#225fb1` 12%, `#357fd2` 26%, `#4c9eeb` 40%, `#7ec1f2` 54%, `#b7dcf5` 65%, `#f2e5da` 76%, `#fbe6d4` 84%, `#f7eee6` 92%, `#f4f3f0` 100%).
+2. **Pure White Hero Typography:** Crisp `#ffffff` display text with `.hero-title-shadow` (`text-shadow: 0 2px 24px rgba(15, 50, 108, 0.16)`).
+3. **`.glass-pill`:** `backdrop-filter: blur(50px)`, `background: rgba(255, 255, 255, 0.14)`, `border: 0.5px solid rgba(255, 255, 255, 0.58)`, `box-shadow: var(--shadow-pill), inset 0 4px 8px 0 rgba(255, 255, 255, 0.24)`.
+4. **Liquid Glass Circular Handle:** Frosted translucent warm-white gradient with `backdrop-filter: blur(18px) saturate(165%)`, `2px solid rgba(255, 255, 255, 0.94)`, `#1c2430` chevrons, paired with decoupled `<Compare.Divider />` and `--handle-inset` edge clamping.
 
-## 4. Typography & Catalog Grammar
+## 4. Typography (4-Voice System)
 
-- **Display / Series Titles:** Sans-serif (`--font-display`), `700` weight, uppercase, tight tracking (`-0.02em`).
-- **Telemetry & Metadata:** Monospace (`--font-mono`), uppercase, `font-variant-numeric: tabular-nums`, zero-padded numbers (`08`, `52.0%`), using `.` / `/` / `_` delimiters:
-  - Catalog IDs: `CH.391`, `FIG.609`, `REF.554`
-  - Sheet Indices: `INDEX 10 / B`, `SHEET 03 / A`, `PL. 07 / C`
-  - Telemetry Stacks (4 lines): Glyph ID (`VECTOR_13 / C04`), Mode (`TRANSIT`), Parameters (`DEPTH 04 / DENSITY 28`), Seed (`SEED 74793667554`)
-- **Documentation Prose:** Normal sentence-case sans-serif (`14px`–`15px`, `line-height: 1.65`, `--ink-body`) for comfortable long-form reading.
+- **Display (`--font-display`):** `"Plus Jakarta Sans"`, weight `500`–`600`, tight tracking (`-0.035em`), `font-synthesis-weight: none`.
+- **Body (`--font-sans`):** `"Inter"`, `16px`–`18px`, `line-height: 1.6`, `--color-ink-soft`.
+- **UI Controls (`--font-ui`):** `"Geist"`, `font-feature-settings: "ss02" 1`, `tabular-nums` for live percentages.
+- **Code & API (`--font-mono`):** `"JetBrains Mono"` for code blocks, props, and data attributes.
 
-## 5. Nine Reusable Micro-Ornament Primitives
+## 5. Interactive & Accessibility Invariants
 
-1. **Ticked Calibration Frame (`.mg-frame`):** `1px` `#0B0B0B` box with inward perimeter tick marks and 2 diagonal corner anchor dots.
-2. **Angled-End Linear Tick Ruler (`.mg-ruler`):** Horizontal `1px` baseline with downward ticks, `45°` slanted end-ticks, and a live `--pos` tracking dot.
-3. **Circular Reticle Dial:** Radial tick ring with 4 cardinal crosshairs and 1 solid orbital dot.
-4. **Dimension Callout (`.mg-dim-line`):** `•——— LABEL ———•` with `4px` solid terminal dots.
-5. **Hollow-Dot Leader Line:** Horizontal hairline terminating in a hollow circle.
-6. **45° Diagonal Hatch (`--hatch-45`):** Used for disabled states, locked controls, and intersecting specimen regions.
-7. **Stepped Dot Matrix & `+` Crosshairs:** Radial-weighted filled dots paired with `+` registration marks.
-8. **Solid-to-Hollow `LINK` Splines:** Top solid nodes routed via pinched cubic-bezier curves to bottom hollow nodes.
-9. **Segmented Pulse Strip & Vertical Margin Labels:** Inline rectangular pulse indicators and `writing-mode: vertical-rl` rotated plate codes.
+- **Handle Hitbox:** `36px` (`44px` on `pointer: coarse`); never put `pointer-events: none` on interactive handle knobs or readout tags — only on inner decorative divider lines (`Compare.Divider`).
+- **Focus:** `outline: 2px solid var(--color-sky-deep); outline-offset: 2px;`.
+- **Reduced Motion:** Opt in to spatial motion per rule via `@media (prefers-reduced-motion: no-preference)`. Never use a global `animation-duration: 0.01ms` reset.
+- **Accessible Tabs & Tables:** Single-row `role="tablist"` with arrow-key navigation and `hidden="until-found"` panels (`beforematch` sync); desktop tables wrapped in `role="region" tabindex="0"`.
 
-## 6. Three Layout Archetypes
+## 6. Application Mapping
 
-- **Archetype A — Standard Specimen Sheet:** Top 2-column header (`SERIES` / `REF.`) -> Centered calibrated frame -> Bottom asymmetric footer (left bold title + index; right 4-line mono telemetry). Used in `playground/` cards.
-- **Archetype B — Asymmetric Split Telemetry (`SLICE`):** Left ~65% calibrated canvas + bottom ruler; right ~35% instrument dial, thick-underlined title, 4-line live telemetry, and stacked hairline controls. Used in `docs/` `HeroDemo`.
-- **Archetype C — Radial / Centered Emblem:** Centered radial reticle with perimeter callouts and vertical margin labels. Used for `docs/` architecture and touch-arbitration diagrams.
-
-## 7. Interactive States & Accessibility Invariants
-
-- **Active / Selected:** Inverted ink (`background: #0b0b0b; color: #ffffff;`).
-- **Focus:** `outline: 2px solid #0b0b0b; outline-offset: 2px;`.
-- **Disabled:** `opacity: 0.65` + `--hatch-45` overlay.
-- **Dual-Contrast Handle Rule:** Interactive handles use a `36px` hit target without `pointer-events: none` on the knob/tag/dots (only on the inner guide line), paired with `#0B0B0B` + `#FFFFFF` dual-contrast edges so the divider remains legible over both white paper and inverted `#0B0B0B` plates.
-- **Reduced Motion:** `@media (prefers-reduced-motion: reduce)` disables transitions.
-
-## 8. Application Mapping
-
-- **`docs/` (`Astro 7 + Tailwind v4 + Svelte 5`):** Sticky opaque `#FFFFFF` header, Archetype B `HeroDemo` with 5 switchable procedural specimens, `LINK` adapter routing diagram, `CodeTabs` with monochrome highlighting, collapsed `1px` `dragMode` grid, and accurate API/keyboard tables.
-- **`playground/` (`Vite + 5 Frameworks`):** Global `1px` specimen bench toolbar (`ORIENTATION`, `DRAG MODE`, `SLOP`, `SCENE`, `DISABLED`) driving 5 Archetype A specimen cards (`FIG.01`–`FIG.05`) for `@compair/svelte`, `@compair/solid`, `@compair/react`, `@compair/vue`, and `@compair/core`.
+- **`docs/` (`Astro 7 + Tailwind v4 + Svelte 5`):** `.sky-backdrop` Header + Hero + `InstallBar`, level `ShowcaseBelt` comparison marquee (`"Drag once. Compare anywhere."`) on `#f4f3f0`, `HeroDemo` studio configurator, `CodeTabs`, `2×2` `dragMode` cards, API/keyboard tables, and footer.
+- **`playground/` (`Vite + 5 Frameworks`):** `.sky-backdrop` header dissolving into `#f4f3f0` behind a floating white `.toolbar` driving 5 rounded comparison cards (`@compair/svelte`, `@compair/solid`, `@compair/react`, `@compair/vue`, `@compair/core`) with Liquid Glass handles.

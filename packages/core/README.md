@@ -28,18 +28,19 @@ slider.bindHandle(handle);
 
 ## Exports
 
-- `createCompareSlider(options?)` -> `{ getSnapshot, subscribe, setOptions, setPosition, increment, decrement, reset, getRootAttrs, getBeforeAttrs, getAfterAttrs, getHandleAttrs, bindRoot, bindHandle }`
+- `createCompareSlider(options?)` -> `{ getSnapshot, subscribe, setOptions, setPosition, increment, decrement, reset, getRootAttrs, getBeforeAttrs, getAfterAttrs, getDividerAttrs, getHandleAttrs, bindRoot, bindHandle }`
 - Utilities: `clamp`, `mergeClass`, `mergeStyle`, `toStyleString`
-- Types: `CompareSliderOptions`, `CompareSliderState`, `CompareSliderInstance`, `DragMode`, `Orientation`, `StyleInput`
+- Types: `CompareSliderOptions`, `CompareSliderState`, `CompareSliderInstance`, `RootAttrs`, `BeforeAttrs`, `AfterAttrs`, `DividerAttrs`, `HandleAttrs`, `DragMode`, `Orientation`, `StyleInput`
 
 ## Styling Contract
 
-- Parts: `[data-compair-root]`, `[data-compair-before]`, `[data-compair-after]`, `[data-compair-handle]`
+- Parts: `[data-compair-root]`, `[data-compair-before]`, `[data-compair-after]`, `[data-compair-divider]`, `[data-compair-handle]`
 - States: `[data-orientation="horizontal" | "vertical"]`, `[data-dragging]`, `[data-disabled]`
-- CSS variable: `--position` (`0%`–`100%`)
+- CSS variables: `--position` (`0%`–`100%`), optional `--handle-inset` (default `0px`, clamps handle center inside `[inset, 100% - inset]` for decoupled divider lines)
 
 ## Pitfalls
 
 - `slider.setOptions(next)` **replaces** the full options object; omitted options reset to defaults.
 - Never put `pointer-events: none` on the interactive handle element if using `dragMode="handle"` or `"touch-handle"`.
 - Headless: `getHandleAttrs()` sets positioning & `role="slider"`, not width/height/colors. Style `[data-compair-handle]` yourself.
+- Decoupled divider: use `getDividerAttrs()` for an unclamped visual split line (`left: var(--position)`) alongside `--handle-inset` on `[data-compair-root]` to keep oversized knobs inside `0%` and `100%`.

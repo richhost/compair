@@ -25,6 +25,7 @@ export function createCompare(
   const rootAttrs = $derived(slider.getRootAttrs(snap));
   const beforeAttrs = $derived(slider.getBeforeAttrs(snap));
   const afterAttrs = $derived(slider.getAfterAttrs(snap));
+  const dividerAttrs = $derived(slider.getDividerAttrs(snap));
   const handleAttrs = $derived(slider.getHandleAttrs(snap));
 
   return {
@@ -39,6 +40,9 @@ export function createCompare(
     },
     get afterAttrs() {
       return afterAttrs;
+    },
+    get dividerAttrs() {
+      return dividerAttrs;
     },
     get handleAttrs() {
       return handleAttrs;

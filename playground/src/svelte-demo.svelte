@@ -22,23 +22,23 @@
   let events = $state(0);
 
   const scene = $derived(
-    SCENE_MAP[sceneChoice === "mixed" ? "eclipse" : sceneChoice],
+    SCENE_MAP[sceneChoice === "mixed" ? "hero" : sceneChoice],
   );
   const stateLabel = $derived(
-    disabled ? "LOCKED" : dragging ? "DRAG" : "IDLE",
+    disabled ? "Locked" : dragging ? "Dragging" : "Idle",
   );
 </script>
 
 <div class="card">
   <div class="card-head">
-    <span class="badge">@COMPAIR/SVELTE</span>
-    <span class="fig-code">FIG.01</span>
+    <span class="badge">@compair/svelte</span>
+    <span class="fig-code">01 / Svelte 5</span>
     <span class="status-pill" data-dragging={dragging} data-disabled={disabled}>
       {stateLabel}
     </span>
   </div>
 
-  <div class="mg-frame">
+  <div class="compare-stage">
     <Compare.Root
       {orientation}
       {disabled}
@@ -50,36 +50,35 @@
     >
       <Compare.Before>
         <img src={scene.beforeUrl} alt={`${scene.title} before`} draggable="false" />
+        <span class="stage-badge stage-badge--before" aria-hidden="true">Before</span>
       </Compare.Before>
       <Compare.After>
         <img src={scene.afterUrl} alt={`${scene.title} after`} draggable="false" />
+        <span class="stage-badge stage-badge--after" aria-hidden="true">After</span>
       </Compare.After>
       <Compare.Handle class="demo-handle">
         <div class="demo-handle-line"></div>
         <div class="demo-handle-grip" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
-            <circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1" />
-            <path d="M10 1v3M10 16v3M1 10h3M16 10h3M6.5 10h7M10 6.5v7" stroke="currentColor" stroke-width="1.25" />
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M5.5 4.5 2.5 8l3 3.5M10.5 4.5l3 3.5-3 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
         </div>
       </Compare.Handle>
     </Compare.Root>
   </div>
 
-  <div class="mg-ruler" style="--pos: {position}%">
-    <div class="mg-ruler-dot"></div>
+  <div class="progress-track" style="--pos: {position}%">
+    <div class="progress-fill"></div>
   </div>
 
   <div class="specimen-footer">
     <div>
-      <h2 class="specimen-title">SVELTE 5</h2>
-      <div class="specimen-index">INDEX 01 / A · {scene.title}</div>
+      <h2 class="specimen-title">Svelte 5</h2>
+      <div class="specimen-index">{scene.title} · {scene.category}</div>
     </div>
     <div class="specimen-telemetry">
-      <span class="tele-strong">POS {position.toFixed(1).padStart(5, "0")}%</span>
-      <span>STATE // {stateLabel}</span>
-      <span>EVENTS {String(events).padStart(3, "0")}</span>
-      <span>SLOP {String(touchSlop).padStart(2, "0")}PX</span>
+      <span class="tele-strong">{position.toFixed(1)}%</span>
+      <span>{events} events · {touchSlop}px slop</span>
     </div>
   </div>
 
@@ -98,7 +97,7 @@
       onclick={() => (position = 50)}
       {disabled}
     >
-      RESET
+      Reset
     </button>
   </div>
 </div>

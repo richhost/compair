@@ -4,6 +4,7 @@ import type {
   CompareSliderInstance,
   CompareSliderOptions,
   CompareSliderState,
+  DividerAttrs,
   HandleAttrs,
   Orientation,
   RootAttrs,
@@ -218,11 +219,28 @@ export function createCompareSlider(
     return AFTER_ATTRS[state.orientation];
   }
 
-  function getHandleAttrs(state: CompareSliderState = snapshot): HandleAttrs {
+  function getDividerAttrs(state: CompareSliderState = snapshot): DividerAttrs {
     const isHorizontal = state.orientation === "horizontal";
     const positionStyle = isHorizontal
       ? "position: absolute; top: 0; bottom: 0; left: var(--position); transform: translateX(-50%);"
       : "position: absolute; left: 0; right: 0; top: var(--position); transform: translateY(-50%);";
+
+    const attrs: DividerAttrs = {
+      "data-compair-divider": "",
+      "data-orientation": state.orientation,
+      "data-dragging": state.dragging ? "" : undefined,
+      "data-disabled": state.disabled ? "" : undefined,
+      "aria-hidden": "true",
+      style: `${positionStyle} pointer-events: none;`,
+    };
+    return attrs;
+  }
+
+  function getHandleAttrs(state: CompareSliderState = snapshot): HandleAttrs {
+    const isHorizontal = state.orientation === "horizontal";
+    const positionStyle = isHorizontal
+      ? "position: absolute; top: 0; bottom: 0; left: clamp(var(--handle-inset, 0px), var(--position), calc(100% - var(--handle-inset, 0px))); transform: translateX(-50%);"
+      : "position: absolute; left: 0; right: 0; top: clamp(var(--handle-inset, 0px), var(--position), calc(100% - var(--handle-inset, 0px))); transform: translateY(-50%);";
     const cursorStyle = state.disabled
       ? "not-allowed"
       : isHorizontal
@@ -590,6 +608,7 @@ export function createCompareSlider(
     getRootAttrs,
     getBeforeAttrs,
     getAfterAttrs,
+    getDividerAttrs,
     getHandleAttrs,
     bindRoot,
     bindHandle,

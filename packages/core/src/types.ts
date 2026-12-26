@@ -73,6 +73,15 @@ export interface AfterAttrs {
   style: string;
 }
 
+export interface DividerAttrs {
+  "data-compair-divider": "";
+  "data-orientation": Orientation;
+  "data-dragging"?: "";
+  "data-disabled"?: "";
+  "aria-hidden": "true";
+  style: string;
+}
+
 export interface HandleAttrs {
   "data-compair-handle": "";
   "data-orientation": Orientation;
@@ -101,6 +110,7 @@ export interface CompareSliderInstance {
   getRootAttrs(state?: CompareSliderState): RootAttrs;
   getBeforeAttrs(state?: CompareSliderState): BeforeAttrs;
   getAfterAttrs(state?: CompareSliderState): AfterAttrs;
+  getDividerAttrs(state?: CompareSliderState): DividerAttrs;
   getHandleAttrs(state?: CompareSliderState): HandleAttrs;
   bindRoot(element: HTMLElement): () => void;
   bindHandle(element: HTMLElement): () => void;

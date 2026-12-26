@@ -3,16 +3,17 @@ import { createApp, defineComponent, h, reactive } from "vue";
 import type { BenchSceneChoice } from "./main.js";
 import { SCENE_MAP } from "./scenes.js";
 
-function reticleSvg() {
+function chevronSvg() {
   return h(
     "svg",
-    { width: 18, height: 18, viewBox: "0 0 20 20", fill: "none" },
+    { width: 16, height: 16, viewBox: "0 0 16 16", fill: "none" },
     [
-      h("circle", { cx: 10, cy: 10, r: 7.5, stroke: "currentColor", "stroke-width": 1 }),
       h("path", {
-        d: "M10 1v3M10 16v3M1 10h3M16 10h3M6.5 10h7M10 6.5v7",
+        d: "M5.5 4.5 2.5 8l3 3.5M10.5 4.5l3 3.5-3 3.5",
         stroke: "currentColor",
-        "stroke-width": 1.25,
+        "stroke-width": 1.6,
+        "stroke-linecap": "round",
+        "stroke-linejoin": "round",
       }),
     ],
   );
@@ -43,17 +44,17 @@ export function mountVueDemo(target: HTMLElement) {
     setup() {
       return () => {
         const scene =
-          SCENE_MAP[state.sceneChoice === "mixed" ? "frequency" : state.sceneChoice];
+          SCENE_MAP[state.sceneChoice === "mixed" ? "brand" : state.sceneChoice];
         const stateLabel = state.disabled
-          ? "LOCKED"
+          ? "Locked"
           : state.dragging
-            ? "DRAG"
-            : "IDLE";
+            ? "Dragging"
+            : "Idle";
 
         return h("div", { class: "card" }, [
           h("div", { class: "card-head" }, [
-            h("span", { class: "badge" }, "@COMPAIR/VUE"),
-            h("span", { class: "fig-code" }, "FIG.04"),
+            h("span", { class: "badge" }, "@compair/vue"),
+            h("span", { class: "fig-code" }, "04 / Vue 3"),
             h(
               "span",
               {
@@ -64,7 +65,7 @@ export function mountVueDemo(target: HTMLElement) {
               stateLabel,
             ),
           ]),
-          h("div", { class: "mg-frame" }, [
+          h("div", { class: "compare-stage" }, [
             h(
               Compare.Root,
               {
@@ -82,26 +83,28 @@ export function mountVueDemo(target: HTMLElement) {
                 },
               },
               () => [
-                h(Compare.Before, null, () =>
+                h(Compare.Before, null, () => [
                   h("img", {
                     src: scene.beforeUrl,
                     alt: `${scene.title} before`,
                     draggable: false,
                   }),
-                ),
-                h(Compare.After, null, () =>
+                  h("span", { class: "stage-badge stage-badge--before", "aria-hidden": "true" }, "Before"),
+                ]),
+                h(Compare.After, null, () => [
                   h("img", {
                     src: scene.afterUrl,
                     alt: `${scene.title} after`,
                     draggable: false,
                   }),
-                ),
+                  h("span", { class: "stage-badge stage-badge--after", "aria-hidden": "true" }, "After"),
+                ]),
                 h(Compare.Handle, { class: "demo-handle" }, () => [
                   h("div", { class: "demo-handle-line" }),
                   h(
                     "div",
                     { class: "demo-handle-grip", "aria-hidden": "true" },
-                    [reticleSvg()],
+                    [chevronSvg()],
                   ),
                 ]),
               ],
@@ -109,27 +112,21 @@ export function mountVueDemo(target: HTMLElement) {
           ]),
           h(
             "div",
-            { class: "mg-ruler", style: `--pos: ${state.position}%` },
-            [h("div", { class: "mg-ruler-dot" })],
+            { class: "progress-track", style: `--pos: ${state.position}%` },
+            [h("div", { class: "progress-fill" })],
           ),
           h("div", { class: "specimen-footer" }, [
             h("div", [
-              h("h2", { class: "specimen-title" }, "VUE 3"),
+              h("h2", { class: "specimen-title" }, "Vue 3"),
               h(
                 "div",
                 { class: "specimen-index" },
-                `INDEX 04 / B · ${scene.title}`,
+                `${scene.title} · ${scene.category}`,
               ),
             ]),
             h("div", { class: "specimen-telemetry" }, [
-              h(
-                "span",
-                { class: "tele-strong" },
-                `POS ${state.position.toFixed(1).padStart(5, "0")}%`,
-              ),
-              h("span", `STATE // ${stateLabel}`),
-              h("span", `EVENTS ${String(state.events).padStart(3, "0")}`),
-              h("span", `SLOP ${String(state.touchSlop).padStart(2, "0")}PX`),
+              h("span", { class: "tele-strong" }, `${state.position.toFixed(1)}%`),
+              h("span", `${state.events} events · ${state.touchSlop}px slop`),
             ]),
           ]),
           h("div", { class: "controls" }, [
@@ -154,7 +151,7 @@ export function mountVueDemo(target: HTMLElement) {
                   state.position = 50;
                 },
               },
-              "RESET",
+              "Reset",
             ),
           ]),
         ]);

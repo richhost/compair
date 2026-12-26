@@ -24,4 +24,6 @@ export type CompareBeforeProps = HTMLAttributes;
 
 export type CompareAfterProps = HTMLAttributes;
 
+export type CompareDividerProps = HTMLAttributes;
+
 export type CompareHandleProps = HTMLAttributes;

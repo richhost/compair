@@ -3,13 +3,13 @@
 ## Workspace Map
 
 - `packages/core`: Zero-dependency TypeScript engine (`@compair/core`).
-- `packages/{svelte,react,vue,solid}`: Thin compound-primitive adapters (`Compare.Root/Before/After/Handle`).
+- `packages/{svelte,react,vue,solid}`: Thin compound-primitive adapters (`Compare.Root/Before/After/Divider/Handle`).
 - `packages/*/examples/basic.*`: Canonical examples typechecked by `check:examples` and imported into `docs`.
 - `docs`: Astro 7 + Tailwind v4 + Svelte 5 documentation site (`/llms.txt`, `/llms-full.txt`).
 - `playground`: Vite multi-framework specimen bench (`svelte`, `solid`, `react`, `vue`, `core`).
 - `scripts/check-examples.ts`: Typechecks all 5 examples and verifies `CompareSliderOptions` parity with `docs/src/data/api.ts`.
 - `skills/compair/SKILL.md`: Consumer skill for coding agents using `@compair/*`.
-- `DESIGN.md`: Monochrome Micrographics visual specification for `docs/` and `playground/`.
+- `DESIGN.md`: Golden-Hour Daylight Sky & Liquid Glass visual specification for `docs/` and `playground/`.
 
 ## Authoritative Commands
 
@@ -31,4 +31,4 @@
 - **Attribute Precedence**: Spread `{...coreAttrs, ...userAttrs}` so user `aria-*` / `tabindex` overrides work consistently across all adapters.
 - **React**: Keep `banner: { js: '"use client";' }` in `packages/react/tsdown.config.ts` and stable ref composition (`useComposedRef`).
 - **Tests**: Adapter drag tests must span framework flush boundaries (`act`, `nextTick`, `flushSync`, `flush`).
-- **Docs & Playground**: Follow `DESIGN.md` (monochrome, `0px` corners, zero shadows). In Astro 7 + Tailwind v4, never use `@apply` inside `<style>` blocks.
+- **Docs & Playground**: Follow `DESIGN.md` (Golden-Hour Daylight Sky & Liquid Glass specification). In Astro 7 + Tailwind v4, never use `@apply` inside `<style>` blocks.

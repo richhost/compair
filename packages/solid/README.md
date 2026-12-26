@@ -38,18 +38,19 @@ export function Example() {
 
 ## Exports
 
-- `Compare.Root`, `Compare.Before`, `Compare.After`, `Compare.Handle` (also `CompareRoot`, `CompareBefore`, `CompareAfter`, `CompareHandle`)
+- `Compare.Root`, `Compare.Before`, `Compare.After`, `Compare.Divider`, `Compare.Handle` (also `CompareRoot`, `CompareBefore`, `CompareAfter`, `CompareDivider`, `CompareHandle`)
 - `createCompare(() => options)` primitive, `useCompareContext()`
 - Re-exports `createCompareSlider` and core types from `@compair/core`
 
 ## Styling Contract
 
-- Parts: `[data-compair-root]`, `[data-compair-before]`, `[data-compair-after]`, `[data-compair-handle]`
+- Parts: `[data-compair-root]`, `[data-compair-before]`, `[data-compair-after]`, `[data-compair-divider]`, `[data-compair-handle]`
 - States: `[data-orientation="horizontal" | "vertical"]`, `[data-dragging]`, `[data-disabled]`
-- CSS variable: `--position` (`0%`–`100%`)
+- CSS variables: `--position` (`0%`–`100%`), optional `--handle-inset` (default `0px`)
 
 ## Pitfalls
 
 - Pure headless: give `<Compare.Handle>` explicit dimensions and visual styling.
 - Never put `pointer-events: none` on interactive handle knobs/tags inside `<Compare.Handle>`.
 - Set `draggable={false}` on `<img>` elements inside `Before` / `After`.
+- For oversized knobs, render `<Compare.Divider />` alongside `<Compare.Handle />` and set `--handle-inset` on `[data-compair-root]` so the knob stays inside `0%` and `100%`.

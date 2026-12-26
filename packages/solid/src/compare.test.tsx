@@ -27,6 +27,7 @@ describe("@compair/solid (pure headless compound parts)", () => {
           <Compare.After class="s-after">
             <span>After</span>
           </Compare.After>
+          <Compare.Divider class="s-divider" style={{ width: "2px" }} />
           <Compare.Handle class="s-handle" />
         </Compare.Root>
       ),

@@ -94,7 +94,7 @@ describe("@compair/core", () => {
     expect(handle.tabindex).toBe(-1);
     expect(handle["aria-disabled"]).toBe(true);
     expect(handle["aria-orientation"]).toBe("vertical");
-    expect(handle.style).toContain("top: var(--position)");
+    expect(handle.style).toContain("top: clamp(var(--handle-inset, 0px), var(--position), calc(100% - var(--handle-inset, 0px)))");
     expect(handle.style).toContain("translateY(-50%)");
     expect(handle.style).toContain("touch-action: none");
     expect(handle.style).toContain("cursor: not-allowed");
@@ -103,9 +103,26 @@ describe("@compair/core", () => {
     expect(vRootMode.style).toContain("touch-action: pan-x pinch-zoom");
 
     const hHandle = createCompareSlider({ orientation: "horizontal" }).getHandleAttrs();
-    expect(hHandle.style).toContain("left: var(--position)");
+    expect(hHandle.style).toContain("left: clamp(var(--handle-inset, 0px), var(--position), calc(100% - var(--handle-inset, 0px)))");
     expect(hHandle.style).toContain("translateX(-50%)");
     expect(hHandle.style).toContain("touch-action: pan-y pinch-zoom");
+
+    const vDivider = slider.getDividerAttrs();
+    expect(vDivider["data-compair-divider"]).toBe("");
+    expect(vDivider["data-orientation"]).toBe("vertical");
+    expect(vDivider["data-disabled"]).toBe("");
+    expect(vDivider["aria-hidden"]).toBe("true");
+    expect(vDivider.style).toContain("top: var(--position)");
+    expect(vDivider.style).toContain("translateY(-50%)");
+    expect(vDivider.style).toContain("pointer-events: none");
+    expect(vDivider.style).not.toContain("--handle-inset");
+
+    const hDivider = createCompareSlider({ orientation: "horizontal" }).getDividerAttrs();
+    expect(hDivider["data-orientation"]).toBe("horizontal");
+    expect(hDivider.style).toContain("left: var(--position)");
+    expect(hDivider.style).toContain("translateX(-50%)");
+    expect(hDivider.style).toContain("pointer-events: none");
+    expect(hDivider.style).not.toContain("--handle-inset");
   });
 
   it("handles pointer drag on root and cleans up on pointercancel or unbind", () => {

@@ -1,6 +1,6 @@
 {
   "name": "@compair/svelte",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Pure headless Svelte 5 compare slider compound primitives built on @compair/core",
   "type": "module",
   "license": "MIT",

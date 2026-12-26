@@ -30,12 +30,17 @@ describe("@compair/svelte (pure headless compound parts)", () => {
     const root = target.querySelector("[data-compair-root]") as HTMLElement;
     const before = target.querySelector("[data-compair-before]") as HTMLElement;
     const after = target.querySelector("[data-compair-after]") as HTMLElement;
+    const divider = target.querySelector("[data-compair-divider]") as HTMLElement;
     const handle = target.querySelector("[data-compair-handle]") as HTMLElement;
     const custom = target.querySelector("[data-custom-handle]") as HTMLElement;
 
     expect(root.classList.contains("my-root")).toBe(true);
     expect(before.classList.contains("my-before")).toBe(true);
     expect(after.classList.contains("my-after")).toBe(true);
+    expect(divider.classList.contains("my-divider")).toBe(true);
+    expect(divider.getAttribute("aria-hidden")).toBe("true");
+    expect(divider.getAttribute("style")).toContain("left: var(--position)");
+    expect(divider.getAttribute("style")).toContain("pointer-events: none");
     expect(handle.classList.contains("my-handle")).toBe(true);
     expect(custom.textContent).toBe("40");
     expect(root.getAttribute("style")).toContain("--position: 40%");
@@ -64,6 +69,7 @@ describe("@compair/svelte (pure headless compound parts)", () => {
     flushSync();
 
     const root = target.querySelector("[data-compair-root]") as HTMLElement;
+    const divider = target.querySelector("[data-compair-divider]") as HTMLElement;
     const handle = target.querySelector("[data-compair-handle]") as HTMLElement;
     root.getBoundingClientRect = () =>
       ({ left: 0, top: 0, width: 100, height: 100, right: 100, bottom: 100, x: 0, y: 0, toJSON: () => ({}) }) as DOMRect;
@@ -96,6 +102,7 @@ describe("@compair/svelte (pure headless compound parts)", () => {
     flushSync();
 
     const root = target.querySelector("[data-compair-root]") as HTMLElement;
+    const divider = target.querySelector("[data-compair-divider]") as HTMLElement;
     const handle = target.querySelector("[data-compair-handle]") as HTMLElement;
     root.getBoundingClientRect = () =>
       ({ left: 0, top: 0, width: 200, height: 100, right: 200, bottom: 100, x: 0, y: 0, toJSON: () => ({}) }) as DOMRect;
@@ -103,16 +110,19 @@ describe("@compair/svelte (pure headless compound parts)", () => {
     root.dispatchEvent(new PointerEvent("pointerdown", { button: 0, clientX: 60, pointerId: 1 }));
     flushSync();
     expect(root.hasAttribute("data-dragging")).toBe(true);
+    expect(divider.hasAttribute("data-dragging")).toBe(true);
     expect(handle.getAttribute("aria-valuenow")).toBe("30");
 
     root.dispatchEvent(new PointerEvent("pointermove", { clientX: 160, pointerId: 1 }));
     flushSync();
     expect(root.hasAttribute("data-dragging")).toBe(true);
+    expect(divider.hasAttribute("data-dragging")).toBe(true);
     expect(handle.getAttribute("aria-valuenow")).toBe("80");
 
     root.dispatchEvent(new PointerEvent("pointerup", { pointerId: 1 }));
     flushSync();
     expect(root.hasAttribute("data-dragging")).toBe(false);
+    expect(divider.hasAttribute("data-dragging")).toBe(false);
   });
 
   it("keeps uncontrolled Compare.Root uncontrolled, merges styles, and drives createCompare", () => {

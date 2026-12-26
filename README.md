@@ -3,7 +3,7 @@
 Pure headless, framework-agnostic compare slider compound primitives built on a zero-dependency TypeScript core (`@compair/core`), with thin adapters for **Svelte 5** (`@compair/svelte`), **Solid 2.0** (`@compair/solid`), **React** (`@compair/react`), and **Vue 3** (`@compair/vue`).
 
 - **Zero built-in visual chrome**: no icons, no colors, no `<style>` blocks. You own 100% of the markup and styling.
-- **Compound Parts**: `Compare.Root`, `Compare.Before`, `Compare.After`, `Compare.Handle` (also exported flat as `CompareRoot`, `CompareBefore`, `CompareAfter`, `CompareHandle`).
+- **Compound Parts**: `Compare.Root`, `Compare.Before`, `Compare.After`, `Compare.Divider`, `Compare.Handle` (also exported flat as `CompareRoot`, `CompareBefore`, `CompareAfter`, `CompareDivider`, `CompareHandle`).
 - **Accessible by default**: WAI-ARIA `role="slider"`, `aria-valuenow`, `aria-orientation`, `aria-disabled`, and keyboard navigation (`Arrow*`, `Shift+Arrow*`, `PageUp/PageDown`, `Home`, `End`) without blocking `Tab`.
 - **Touch scroll vs drag arbitration**: Built-in `touchSlop` (default `8px`) + biased axis lock (`dragMode: "auto"` by default: horizontal allows dragging anywhere while yielding vertical/diagonal swipes to scroll; vertical restricts touch to `<Compare.Handle>` so page scrolling never conflicts). Also supports `"root"`, `"touch-handle"`, and `"handle"`.
 
@@ -112,8 +112,18 @@ const slider = createCompareSlider({ defaultPosition: 50, step: 5 });
 
 ## Styling & Data Attributes
 
-The headless parts expose `data-*` attributes and `--position` CSS variable for styling:
+The headless parts expose `data-*` attributes and CSS variables for styling:
 
-- Parts: `[data-compair-root]`, `[data-compair-before]`, `[data-compair-after]`, `[data-compair-handle]`
+- Parts: `[data-compair-root]`, `[data-compair-before]`, `[data-compair-after]`, `[data-compair-divider]`, `[data-compair-handle]`
 - States: `[data-orientation="horizontal" | "vertical"]`, `[data-dragging]`, `[data-disabled]`
-- CSS variable: `--position` (`0%`–`100%`)
+- CSS variables: `--position` (`0%`–`100%`), optional `--handle-inset` (default `0px`, clamps handle center inside `[inset, 100% - inset]` when decoupled from `<Compare.Divider />`)
+
+```css
+[data-compair-root] {
+  --handle-inset: 22px; /* keep a 44px knob inside 0% and 100% edges */
+}
+[data-compair-divider] {
+  width: 2px;
+  background: #093f92;
+}
+```

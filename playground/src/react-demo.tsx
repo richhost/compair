@@ -21,14 +21,14 @@ function ReactDemo({
   const [dragging, setDragging] = useState(false);
   const [events, setEvents] = useState(0);
 
-  const scene = SCENE_MAP[sceneChoice === "mixed" ? "matrix" : sceneChoice];
-  const stateLabel = disabled ? "LOCKED" : dragging ? "DRAG" : "IDLE";
+  const scene = SCENE_MAP[sceneChoice === "mixed" ? "photo" : sceneChoice];
+  const stateLabel = disabled ? "Locked" : dragging ? "Dragging" : "Idle";
 
   return (
     <div className="card">
       <div className="card-head">
-        <span className="badge">@COMPAIR/REACT</span>
-        <span className="fig-code">FIG.03</span>
+        <span className="badge">@compair/react</span>
+        <span className="fig-code">03 / React</span>
         <span
           className="status-pill"
           data-dragging={dragging}
@@ -38,7 +38,7 @@ function ReactDemo({
         </span>
       </div>
 
-      <div className="mg-frame">
+      <div className="compare-stage">
         <Compare.Root
           orientation={orientation}
           disabled={disabled}
@@ -53,19 +53,22 @@ function ReactDemo({
         >
           <Compare.Before>
             <img src={scene.beforeUrl} alt={`${scene.title} before`} draggable={false} />
+            <span className="stage-badge stage-badge--before" aria-hidden="true">Before</span>
           </Compare.Before>
           <Compare.After>
             <img src={scene.afterUrl} alt={`${scene.title} after`} draggable={false} />
+            <span className="stage-badge stage-badge--after" aria-hidden="true">After</span>
           </Compare.After>
           <Compare.Handle className="demo-handle">
             <div className="demo-handle-line" />
             <div className="demo-handle-grip" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
-                <circle cx="10" cy="10" r="7.5" stroke="currentColor" strokeWidth={1} />
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
                 <path
-                  d="M10 1v3M10 16v3M1 10h3M16 10h3M6.5 10h7M10 6.5v7"
+                  d="M5.5 4.5 2.5 8l3 3.5M10.5 4.5l3 3.5-3 3.5"
                   stroke="currentColor"
-                  strokeWidth={1.25}
+                  strokeWidth={1.6}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
                 />
               </svg>
             </div>
@@ -73,20 +76,18 @@ function ReactDemo({
         </Compare.Root>
       </div>
 
-      <div className="mg-ruler" style={{ ["--pos" as string]: `${position}%` }}>
-        <div className="mg-ruler-dot" />
+      <div className="progress-track" style={{ ["--pos" as string]: `${position}%` }}>
+        <div className="progress-fill" />
       </div>
 
       <div className="specimen-footer">
         <div>
-          <h2 className="specimen-title">REACT</h2>
-          <div className="specimen-index">INDEX 03 / B · {scene.title}</div>
+          <h2 className="specimen-title">React</h2>
+          <div className="specimen-index">{scene.title} · {scene.category}</div>
         </div>
         <div className="specimen-telemetry">
-          <span className="tele-strong">POS {position.toFixed(1).padStart(5, "0")}%</span>
-          <span>STATE // {stateLabel}</span>
-          <span>EVENTS {String(events).padStart(3, "0")}</span>
-          <span>SLOP {String(touchSlop).padStart(2, "0")}PX</span>
+          <span className="tele-strong">{position.toFixed(1)}%</span>
+          <span>{events} events · {touchSlop}px slop</span>
         </div>
       </div>
 
@@ -106,7 +107,7 @@ function ReactDemo({
           onClick={() => setPosition(50)}
           disabled={disabled}
         >
-          RESET
+          Reset
         </button>
       </div>
     </div>

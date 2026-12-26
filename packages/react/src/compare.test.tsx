@@ -44,6 +44,7 @@ describe("@compair/react (pure headless compound parts)", () => {
           <Compare.After className="r-after" style={{ opacity: 0.8 }}>
             <span>After</span>
           </Compare.After>
+          <Compare.Divider className="r-divider" style={{ width: "2px" }} />
           <Compare.Handle
             className="r-handle"
             style={{ width: "4px" }}

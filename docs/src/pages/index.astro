@@ -2,150 +2,179 @@
 import { Code } from "astro:components";
 import Layout from "../layouts/Layout.astro";
 import InstallBar from "../components/InstallBar.astro";
+import ShowcaseBelt from "../components/ShowcaseBelt.svelte";
 import HeroDemo from "../components/HeroDemo.svelte";
 import CodeTabs from "../components/CodeTabs.astro";
-import { dataAttrs, propsRows, shortcuts, stylingCss } from "../data/api.js";
+import { dataAttrs, dragModes, propsRows, shortcuts, stylingCss } from "../data/api.js";
 ---
 
 <Layout>
-  <!-- Top Navigation -->
-  <header class="sticky top-0 z-30 border-b border-[var(--rule-ink)] bg-[var(--paper)]">
-    <div class="mx-auto flex h-12 max-w-6xl items-center justify-between px-4 sm:h-14 sm:px-5">
-      <a href="#" class="flex items-center gap-2.5 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[var(--ink)]">
-        <img src="/favicon.svg" alt="" class="h-5 w-5" />
-        <span>COMPAIR</span>
-        <span class="border border-[var(--rule-ink)] px-1.5 py-0.5 text-[10px] font-normal text-[var(--ink-muted)]">
-          REV. 0.1
-        </span>
-      </a>
-
-      <nav class="hidden items-center gap-5 font-mono text-[11px] uppercase tracking-wider text-[var(--ink-muted)] md:flex">
-        <a href="#demo" class="transition-colors hover:text-[var(--ink)]">01 DEMO</a>
-        <a href="#frameworks" class="transition-colors hover:text-[var(--ink)]">02 ADAPTERS</a>
-        <a href="#touch" class="transition-colors hover:text-[var(--ink)]">03 TOUCH</a>
-        <a href="#styling" class="transition-colors hover:text-[var(--ink)]">04 STYLE</a>
-        <a href="#api" class="transition-colors hover:text-[var(--ink)]">05 API</a>
-        <a href="#keyboard" class="transition-colors hover:text-[var(--ink)]">06 KEYS</a>
-      </nav>
+  <!-- Upper Sky Backdrop: Header + Hero dissolving into #f4f3f0 -->
+  <div class="sky-backdrop relative overflow-x-clip">
+    <div class="sky-clouds" aria-hidden="true">
+      <img
+        src="/hero-clouds.webp"
+        alt=""
+        class="sky-clouds-img"
+        fetchpriority="high"
+        decoding="async"
+      />
     </div>
 
-    <nav
-      aria-label="Section navigation"
-      class="no-scrollbar flex items-stretch overflow-x-auto border-t border-[var(--rule)] font-mono text-[10px] uppercase tracking-wider text-[var(--ink-muted)] md:hidden"
-    >
-      <a href="#demo" class="shrink-0 border-r border-[var(--rule)] px-3 py-2.5 active:bg-[var(--ink)] active:text-white">01 DEMO</a>
-      <a href="#frameworks" class="shrink-0 border-r border-[var(--rule)] px-3 py-2.5 active:bg-[var(--ink)] active:text-white">02 ADAPTERS</a>
-      <a href="#touch" class="shrink-0 border-r border-[var(--rule)] px-3 py-2.5 active:bg-[var(--ink)] active:text-white">03 TOUCH</a>
-      <a href="#styling" class="shrink-0 border-r border-[var(--rule)] px-3 py-2.5 active:bg-[var(--ink)] active:text-white">04 STYLE</a>
-      <a href="#api" class="shrink-0 border-r border-[var(--rule)] px-3 py-2.5 active:bg-[var(--ink)] active:text-white">05 API</a>
-      <a href="#keyboard" class="shrink-0 px-3 py-2.5 active:bg-[var(--ink)] active:text-white">06 KEYS</a>
-    </nav>
-  </header>
+    <!-- Non-sticky Top Navigation -->
+    <header class="relative z-20 mx-auto max-w-[1240px] px-4 pt-5 sm:px-8 sm:pt-6">
+      <div class="flex items-center justify-between gap-4">
+        <div class="flex items-center gap-8">
+          <a
+            href="#"
+            class="font-display text-[26px] font-bold leading-none tracking-[-0.04em] text-white sm:text-[28px]"
+          >
+            compair
+          </a>
 
-  <main class="mx-auto max-w-6xl px-4 pb-16 pt-6 sm:px-5 sm:pb-24 sm:pt-14">
-    <!-- Hero -->
-    <section class="grid gap-6 border-b border-[var(--rule)] pb-8 lg:grid-cols-[minmax(0,1fr)_240px] lg:items-end lg:gap-8 lg:pb-12">
-      <div>
-        <div class="mg-dim-line mb-3.5 max-w-md sm:mb-5">
-          <span class="mg-dim-track"></span>
-          <span>HEADLESS COMPARE PRIMITIVES</span>
-          <span class="text-[var(--ink-muted)]">DOC.001</span>
-          <span class="mg-dim-track mg-dim-track--end"></span>
+          <nav class="font-ui hidden items-center gap-6 text-[15px] font-semibold text-white/85 md:flex">
+            <a href="#showcase" class="transition-colors hover:text-white">Showcase</a>
+            <a href="#demo" class="transition-colors hover:text-white">Studio</a>
+            <a href="#frameworks" class="transition-colors hover:text-white">Adapters</a>
+            <a href="#touch" class="transition-colors hover:text-white">Touch</a>
+            <a href="#api" class="transition-colors hover:text-white">API</a>
+          </nav>
         </div>
 
-        <h1 class="text-[1.95rem] font-bold uppercase leading-[1.06] tracking-[-0.03em] text-[var(--ink)] sm:text-5xl sm:leading-[1.04]">
-          Precision compare primitives.
-        </h1>
-        <p class="mt-4 max-w-2xl text-[15px] leading-[1.65] text-[var(--ink-body)]">
-          Zero-dependency before/after comparison with WAI-ARIA slider semantics, CSS
-          <code class="whitespace-nowrap border border-[var(--rule)] bg-[var(--paper-subtle)] px-1.5 py-0.5 text-xs text-[var(--ink)]">--position</code>
-          clipping, and mobile touch-scroll arbitration. Bring your own markup and styles.
-        </p>
-
-        <div class="mt-7">
-          <InstallBar />
+        <div class="flex items-center gap-2.5">
+          <a
+            href="/llms.txt"
+            class="font-ui hidden min-h-[38px] items-center rounded-full border-[0.5px] border-white/55 bg-white/10 px-4 py-1.5 text-[14px] font-semibold text-white transition-colors hover:bg-white/20 sm:inline-flex"
+          >
+            llms.txt
+          </a>
+          <a
+            href="#frameworks"
+            class="glass-pill font-ui inline-flex min-h-[38px] items-center rounded-full px-4 py-1.5 text-[14px] font-semibold text-white transition-[background-color,transform] duration-150 hover:bg-white/25 active:scale-[0.98]"
+          >
+            Get started
+          </a>
         </div>
       </div>
 
-      <dl class="hidden space-y-1.5 border-l border-[var(--rule-ink)] pl-5 font-mono text-[11px] uppercase leading-[1.5] text-[var(--ink-muted)] lg:block">
-        <div class="flex justify-between">
-          <dt>ENGINE</dt>
-          <dd class="text-[var(--ink)]">ZERO DEPS</dd>
-        </div>
-        <div class="flex justify-between">
-          <dt>TARGETS</dt>
-          <dd class="text-[var(--ink)]">04 + CORE</dd>
-        </div>
-        <div class="flex justify-between">
-          <dt>TOUCH SLOP</dt>
-          <dd class="text-[var(--ink)]">08PX</dd>
-        </div>
-        <div class="flex justify-between">
-          <dt>CHROME</dt>
-          <dd class="text-[var(--ink)]">HEADLESS</dd>
-        </div>
-      </dl>
-    </section>
+      <nav
+        aria-label="Section navigation"
+        class="no-scrollbar font-ui mt-4 flex items-center gap-2 overflow-x-auto pb-1 text-[13px] font-semibold text-white/90 md:hidden"
+      >
+        <a href="#showcase" class="shrink-0 rounded-full bg-white/15 px-3 py-1">Showcase</a>
+        <a href="#demo" class="shrink-0 rounded-full bg-white/15 px-3 py-1">Studio</a>
+        <a href="#frameworks" class="shrink-0 rounded-full bg-white/15 px-3 py-1">Adapters</a>
+        <a href="#touch" class="shrink-0 rounded-full bg-white/15 px-3 py-1">Touch</a>
+        <a href="#api" class="shrink-0 rounded-full bg-white/15 px-3 py-1">API</a>
+      </nav>
+    </header>
 
-    <!-- 01 Live Interactive Demo -->
-    <section id="demo" class="mt-6 scroll-mt-28 sm:mt-10 md:scroll-mt-20">
+    <!-- Hero -->
+    <section class="relative z-10 mx-auto max-w-[1100px] px-4 pb-16 pt-10 text-center sm:px-8 sm:pb-20 sm:pt-14">
+      <div class="rise font-ui inline-flex items-center rounded-full border-[0.5px] border-white/45 bg-[#123d7a]/22 px-4 py-1.5 text-[13px] font-medium text-white/95 backdrop-blur-md shadow-[inset_0_1px_1px_rgba(255,255,255,0.3)]">
+        Zero dependencies · 5 frameworks
+      </div>
+
+      <h1 class="rise hero-title-shadow mt-5 text-[clamp(2.4rem,5.8vw,4.5rem)] font-semibold leading-[1.06] tracking-[-0.035em] text-white">
+        Compare anything, effortlessly.
+      </h1>
+
+      <p class="hero-subtitle-shadow mx-auto mt-3.5 max-w-[560px] text-[16px] leading-[1.58] text-white sm:text-[17.5px]">
+        Zero-dependency headless comparison for modern web frameworks — WAI-ARIA, CSS
+        <code class="rounded-md border border-white/25 bg-[#123d7a]/35 px-1.5 py-0.5 text-[0.88em] text-white">--position</code>,
+        and touch arbitration.
+      </p>
+
+      <div class="mt-8 flex justify-center">
+        <InstallBar />
+      </div>
+    </section>
+  </div>
+
+  <!-- Comparison Showcase Marquee on #f4f3f0 -->
+  <section id="showcase" class="scroll-mt-8 pt-3 sm:pt-5">
+    <ShowcaseBelt client:load />
+  </section>
+
+  <!-- Main Content on #f4f3f0 -->
+  <main class="mx-auto max-w-[1240px] px-4 pb-20 sm:px-8">
+    <!-- Ecosystem Credibility Strip -->
+    <div class="py-10 text-center">
+      <div class="font-ui text-[12px] font-semibold uppercase tracking-[0.14em] text-[var(--color-ink-mute)]">
+        Built for modern stacks
+      </div>
+      <div class="font-ui mt-3 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[14px] font-semibold text-[var(--color-ink-soft)]">
+        <span>@compair/svelte</span>
+        <span>@compair/react</span>
+        <span>@compair/vue</span>
+        <span>@compair/solid</span>
+        <span>@compair/core</span>
+      </div>
+    </div>
+
+    <!-- Interactive Studio Configurator -->
+    <section id="demo" class="scroll-mt-10 py-12 sm:py-16">
+      <div class="mb-10 text-center">
+        <span class="font-ui text-[12px] font-semibold uppercase tracking-[0.14em] text-[var(--color-ink-mute)]">
+          Interactive Studio
+        </span>
+        <h2 class="mt-2 text-[clamp(2.2rem,5.2vw,4.25rem)] font-medium leading-[1.06] tracking-[-0.035em] text-[var(--color-ink)]">
+          Dial in every interaction.
+        </h2>
+      </div>
+
       <HeroDemo client:load />
     </section>
 
-    <!-- 02 Framework Adapters + LINK Routing Diagram -->
-    <section id="frameworks" class="mt-14 scroll-mt-28 sm:mt-20 md:scroll-mt-20">
-      <div class="mb-5 flex flex-wrap items-end justify-between gap-4 border-b border-[var(--rule-ink)] pb-3">
+    <!-- Framework Adapters -->
+    <section id="frameworks" class="scroll-mt-10 py-14 sm:py-20">
+      <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <span class="font-mono text-[11px] uppercase tracking-wider text-[var(--ink-muted)]">CH.02 // ADAPTER MATRIX</span>
-          <h2 class="mt-1 text-xl font-bold uppercase tracking-[-0.02em] text-[var(--ink)]">
-            Framework Adapters
+          <span class="font-ui text-[12px] font-semibold uppercase tracking-[0.14em] text-[var(--color-ink-mute)]">
+            Adapters
+          </span>
+          <h2 class="mt-1.5 text-[clamp(2rem,4.5vw,3.5rem)] font-medium leading-[1.06] tracking-[-0.035em] text-[var(--color-ink)]">
+            One core. Five native targets.
           </h2>
         </div>
-        <p class="max-w-md text-sm text-[var(--ink-body)]">
-          One shared <code class="text-[var(--ink)]">@compair/core</code> engine routed into idiomatic primitives for Svelte 5, React, Vue 3, Solid 2, and Vanilla JS.
+        <p class="max-w-md text-[15px] leading-relaxed text-[var(--color-ink-soft)]">
+          One shared <code class="text-[var(--color-ink)]">@compair/core</code> engine routed into idiomatic primitives for Svelte 5, React, Vue 3, Solid 2, and Vanilla JS.
         </p>
       </div>
 
-      <!-- LINK-style Architecture Routing Diagram (HTML + SVG hybrid) -->
-      <div class="mb-5 border border-[var(--rule-ink)] bg-[var(--paper)] px-3 py-4 sm:px-6 sm:py-5">
+      <!-- Architecture Routing Card -->
+      <div
+        class="mb-5 rounded-[22px] bg-white px-4 py-6 sm:px-8 sm:py-7"
+        style="border: 0.5px solid var(--color-line); box-shadow: var(--shadow-card);"
+      >
         <div class="mx-auto flex max-w-[680px] flex-col items-center">
-          <div class="bg-[var(--ink)] px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-white">
-            @COMPAIR/CORE
+          <div class="font-ui rounded-full bg-[var(--color-sky-deep)] px-4 py-1.5 text-[12px] font-semibold text-white">
+            @compair/core
           </div>
           <div class="relative h-12 w-full sm:h-16">
-            <span class="absolute top-0 left-[42%] h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[var(--ink)]"></span>
-            <span class="absolute top-0 left-[46%] h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[var(--ink)]"></span>
-            <span class="absolute top-0 left-[50%] h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[var(--ink)]"></span>
-            <span class="absolute top-0 left-[54%] h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[var(--ink)]"></span>
-            <span class="absolute top-0 left-[58%] h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[var(--ink)]"></span>
             <svg viewBox="0 0 500 56" preserveAspectRatio="none" class="block h-full w-full" aria-hidden="true">
-              <path d="M210 0 C 210 28, 50 28, 50 56" fill="none" stroke="#0B0B0B" stroke-width="1.25" vector-effect="non-scaling-stroke" />
-              <path d="M230 0 C 230 28, 150 28, 150 56" fill="none" stroke="#0B0B0B" stroke-width="1.25" vector-effect="non-scaling-stroke" />
-              <path d="M250 0 L 250 56" fill="none" stroke="#0B0B0B" stroke-width="1.25" vector-effect="non-scaling-stroke" />
-              <path d="M270 0 C 270 28, 350 28, 350 56" fill="none" stroke="#0B0B0B" stroke-width="1.25" vector-effect="non-scaling-stroke" />
-              <path d="M290 0 C 290 28, 450 28, 450 56" fill="none" stroke="#0B0B0B" stroke-width="1.25" vector-effect="non-scaling-stroke" />
+              <path d="M210 0 C 210 28, 50 28, 50 56" fill="none" stroke="rgba(28, 36, 48, 0.22)" stroke-width="1.25" vector-effect="non-scaling-stroke" />
+              <path d="M230 0 C 230 28, 150 28, 150 56" fill="none" stroke="rgba(28, 36, 48, 0.22)" stroke-width="1.25" vector-effect="non-scaling-stroke" />
+              <path d="M250 0 L 250 56" fill="none" stroke="#174d96" stroke-width="1.5" vector-effect="non-scaling-stroke" />
+              <path d="M270 0 C 270 28, 350 28, 350 56" fill="none" stroke="rgba(28, 36, 48, 0.22)" stroke-width="1.25" vector-effect="non-scaling-stroke" />
+              <path d="M290 0 C 290 28, 450 28, 450 56" fill="none" stroke="rgba(28, 36, 48, 0.22)" stroke-width="1.25" vector-effect="non-scaling-stroke" />
             </svg>
           </div>
-          <div class="grid w-full grid-cols-5 text-center font-mono text-[9.5px] uppercase tracking-wider text-[var(--ink)] sm:text-[11px]">
-            <div class="flex flex-col items-center gap-1.5">
-              <span class="-mt-[3.5px] h-[7px] w-[7px] rounded-full border-[1.5px] border-[var(--ink)] bg-[var(--paper)]"></span>
-              <span>SVELTE<span class="hidden sm:inline"> 5</span></span>
+          <div class="font-ui grid w-full grid-cols-5 gap-1.5 text-center text-[11px] font-semibold text-[var(--color-ink)] sm:text-[13px]">
+            <div class="rounded-full bg-[var(--color-surface-alt)] py-1.5" style="border: 0.5px solid var(--color-line);">
+              Svelte 5
             </div>
-            <div class="flex flex-col items-center gap-1.5">
-              <span class="-mt-[3.5px] h-[7px] w-[7px] rounded-full border-[1.5px] border-[var(--ink)] bg-[var(--paper)]"></span>
-              <span>REACT</span>
+            <div class="rounded-full bg-[var(--color-surface-alt)] py-1.5" style="border: 0.5px solid var(--color-line);">
+              React
             </div>
-            <div class="flex flex-col items-center gap-1.5">
-              <span class="-mt-[3.5px] h-[7px] w-[7px] rounded-full border-[1.5px] border-[var(--ink)] bg-[var(--paper)]"></span>
-              <span>VUE<span class="hidden sm:inline"> 3</span></span>
+            <div class="rounded-full bg-[var(--color-surface-alt)] py-1.5" style="border: 0.5px solid var(--color-line);">
+              Vue 3
             </div>
-            <div class="flex flex-col items-center gap-1.5">
-              <span class="-mt-[3.5px] h-[7px] w-[7px] rounded-full border-[1.5px] border-[var(--ink)] bg-[var(--paper)]"></span>
-              <span>SOLID<span class="hidden sm:inline"> 2</span></span>
+            <div class="rounded-full bg-[var(--color-surface-alt)] py-1.5" style="border: 0.5px solid var(--color-line);">
+              Solid 2
             </div>
-            <div class="flex flex-col items-center gap-1.5">
-              <span class="-mt-[3.5px] h-[7px] w-[7px] rounded-full border-[1.5px] border-[var(--ink)] bg-[var(--paper)]"></span>
-              <span>VANILLA</span>
+            <div class="rounded-full bg-[var(--color-surface-alt)] py-1.5" style="border: 0.5px solid var(--color-line);">
+              Vanilla
             </div>
           </div>
         </div>
@@ -154,108 +183,115 @@ import { dataAttrs, propsRows, shortcuts, stylingCss } from "../data/api.js";
       <CodeTabs />
     </section>
 
-    <!-- 03 Mobile Touch Arbitration -->
-    <section id="touch" class="mt-14 scroll-mt-28 sm:mt-20 md:scroll-mt-20">
-      <div class="mb-5 flex flex-wrap items-end justify-between gap-4 border-b border-[var(--rule-ink)] pb-3">
+    <!-- Mobile Touch Arbitration (2x2 White Card Grid) -->
+    <section id="touch" class="scroll-mt-10 py-14 sm:py-20">
+      <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <span class="font-mono text-[11px] uppercase tracking-wider text-[var(--ink-muted)]">CH.03 // TOUCH ARBITRATION</span>
-          <h2 class="mt-1 text-xl font-bold uppercase tracking-[-0.02em] text-[var(--ink)]">
-            Scroll vs Drag
+          <span class="font-ui text-[12px] font-semibold uppercase tracking-[0.14em] text-[var(--color-ink-mute)]">
+            Touch Arbitration
+          </span>
+          <h2 class="mt-1.5 text-[clamp(2rem,4.5vw,3.5rem)] font-medium leading-[1.06] tracking-[-0.035em] text-[var(--color-ink)]">
+            Scroll vs drag, solved.
           </h2>
         </div>
-        <p class="max-w-md text-sm text-[var(--ink-body)]">
-          Full-bleed compare sliders often hijack vertical page scrolling on touchscreens. <code class="text-[var(--ink)]">dragMode</code> and <code class="text-[var(--ink)]">touchSlop</code> resolve the conflict cleanly.
+        <p class="max-w-md text-[15px] leading-relaxed text-[var(--color-ink-soft)]">
+          Full-bleed compare sliders often hijack vertical scrolling on touchscreens.
+          <code class="text-[var(--color-ink)]">dragMode</code> and <code class="text-[var(--color-ink)]">touchSlop</code> resolve the conflict cleanly.
         </p>
       </div>
 
-      <div class="grid border-l border-t border-[var(--rule-ink)] sm:grid-cols-2">
-        <div class="border-b border-r border-t-[3px] border-[var(--rule-ink)] bg-[var(--paper)] p-4 sm:p-5">
-          <div class="flex items-center justify-between">
-            <code class="font-mono text-xs font-semibold uppercase text-[var(--ink)]">dragMode="auto"</code>
-            <span class="bg-[var(--ink)] px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-white">
-              DEFAULT
-            </span>
-          </div>
-          <p class="mt-2.5 text-sm leading-relaxed text-[var(--ink-body)]">
-            Mouse drags anywhere on Root. In horizontal mode, touch locks to the slider only when horizontal movement exceeds <code class="text-[var(--ink)]">touchSlop</code> (1.5× primary-to-cross ratio); vertical swipes yield to native scroll. In vertical mode, touch requires grabbing the Handle.
-          </p>
-        </div>
-
-        <div class="border-b border-r border-[var(--rule-ink)] bg-[var(--paper)] p-4 sm:p-5">
-          <code class="font-mono text-xs font-semibold uppercase text-[var(--ink)]">dragMode="touch-handle"</code>
-          <p class="mt-2.5 text-sm leading-relaxed text-[var(--ink-body)]">
-            Mouse can click or drag anywhere on Root, while touch devices must grab the <code class="text-[var(--ink)]">Handle</code> directly. Ideal for tall editorial pages.
-          </p>
-        </div>
-
-        <div class="border-b border-r border-[var(--rule-ink)] bg-[var(--paper)] p-4 sm:p-5">
-          <code class="font-mono text-xs font-semibold uppercase text-[var(--ink)]">dragMode="handle"</code>
-          <p class="mt-2.5 text-sm leading-relaxed text-[var(--ink-body)]">
-            Both mouse and touch must grab the <code class="text-[var(--ink)]">Handle</code> to move the split. Clicking the image panes does not jump the slider.
-          </p>
-        </div>
-
-        <div class="border-b border-r border-[var(--rule-ink)] bg-[var(--paper)] p-4 sm:p-5">
-          <code class="font-mono text-xs font-semibold uppercase text-[var(--ink)]">dragMode="root"</code>
-          <p class="mt-2.5 text-sm leading-relaxed text-[var(--ink-body)]">
-            Every pointer and touch interaction anywhere on Root drags the split (touch still applies <code class="text-[var(--ink)]">touchSlop</code> + axis lock).
-          </p>
-        </div>
+      <div class="grid gap-3.5 sm:grid-cols-2">
+        {
+          dragModes.map((mode) => (
+            <div
+              class="rounded-[20px] bg-white p-6"
+              style="border: 0.5px solid var(--color-line); box-shadow: var(--shadow-card);"
+            >
+              <div class="flex items-center justify-between gap-3">
+                <code class="font-mono text-[14px] font-semibold text-[var(--color-ink)]">
+                  dragMode="{mode.value}"
+                </code>
+                {mode.isDefault && (
+                  <span class="font-ui rounded-full bg-[var(--color-sky-deep)] px-2.5 py-0.5 text-[11px] font-semibold text-white">
+                    Default
+                  </span>
+                )}
+              </div>
+              <p class="mt-3 text-[15px] leading-relaxed text-[var(--color-ink-soft)]">
+                {mode.summary}
+              </p>
+            </div>
+          ))
+        }
       </div>
     </section>
 
-    <!-- 04 Styling & Data Attributes -->
-    <section id="styling" class="mt-14 scroll-mt-28 sm:mt-20 md:scroll-mt-20">
-      <div class="mb-5 flex flex-wrap items-end justify-between gap-4 border-b border-[var(--rule-ink)] pb-3">
+    <!-- Styling Contract -->
+    <section id="styling" class="scroll-mt-10 py-14 sm:py-20">
+      <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <span class="font-mono text-[11px] uppercase tracking-wider text-[var(--ink-muted)]">CH.04 // STYLING CONTRACT</span>
-          <h2 class="mt-1 text-xl font-bold uppercase tracking-[-0.02em] text-[var(--ink)]">
-            Data Attributes &amp; CSS Var
+          <span class="font-ui text-[12px] font-semibold uppercase tracking-[0.14em] text-[var(--color-ink-mute)]">
+            Styling Contract
+          </span>
+          <h2 class="mt-1.5 text-[clamp(2rem,4.5vw,3.5rem)] font-medium leading-[1.06] tracking-[-0.035em] text-[var(--color-ink)]">
+            Bring your own styles.
           </h2>
         </div>
-        <p class="max-w-md text-sm text-[var(--ink-body)]">
-          Every part exposes <code class="text-[var(--ink)]">data-*</code> attributes and the live <code class="whitespace-nowrap text-[var(--ink)]">--position</code> CSS custom property.
+        <p class="max-w-md text-[15px] leading-relaxed text-[var(--color-ink-soft)]">
+          Every part exposes <code class="text-[var(--color-ink)]">data-*</code> attributes, the live <code class="whitespace-nowrap text-[var(--color-ink)]">--position</code> CSS custom property, optional <code class="whitespace-nowrap text-[var(--color-ink)]">&lt;Compare.Divider /&gt;</code>, and <code class="whitespace-nowrap text-[var(--color-ink)]">--handle-inset</code> edge clamping.
         </p>
       </div>
 
-      <div class="border border-[var(--rule-ink)]">
-        <Code code={stylingCss} lang="css" theme="min-light" />
+      <div
+        class="rounded-[22px] bg-white p-2.5 sm:p-3"
+        style="border: 0.5px solid var(--color-line); box-shadow: var(--shadow-card);"
+      >
+        <Code code={stylingCss} lang="css" theme="github-light" />
       </div>
 
-      <!-- Mobile Stacked Specimen Cards -->
-      <dl class="mt-4 divide-y divide-[var(--rule)] border border-[var(--rule-ink)] bg-[var(--paper)] sm:hidden">
+      <!-- Mobile Cards -->
+      <dl
+        class="mt-4 divide-y divide-[var(--color-line)] rounded-[20px] bg-white sm:hidden"
+        style="border: 0.5px solid var(--color-line); box-shadow: var(--shadow-card);"
+      >
         {
           dataAttrs.map((row) => (
-            <div class="p-3.5">
+            <div class="p-4">
               <div class="flex items-start justify-between gap-2">
-                <dt class="break-all font-mono text-xs font-semibold text-[var(--ink)]">{row.attr}</dt>
-                <dd class="shrink-0 border border-[var(--rule)] px-1.5 py-0.5 font-mono text-[10px] uppercase text-[var(--ink-muted)]">
+                <dt class="break-all font-mono text-[13px] font-semibold text-[var(--color-ink)]">{row.attr}</dt>
+                <dd class="font-ui shrink-0 rounded-full bg-[var(--color-surface-alt)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--color-ink-mute)]" style="border: 0.5px solid var(--color-line);">
                   {row.el}
                 </dd>
               </div>
-              <dd class="mt-1.5 text-[13px] leading-relaxed text-[var(--ink-body)]">{row.desc}</dd>
+              <dd class="mt-1.5 text-[14px] leading-relaxed text-[var(--color-ink-soft)]">{row.desc}</dd>
             </div>
           ))
         }
       </dl>
 
       <!-- Desktop Table -->
-      <div class="mt-4 hidden overflow-x-auto border border-[var(--rule-ink)] sm:block">
-        <table class="w-full border-collapse text-left text-xs">
-          <thead class="border-b border-[var(--rule-ink)] bg-[var(--paper-subtle)] font-mono text-[11px] uppercase tracking-wider text-[var(--ink)]">
+      <div
+        tabindex="0"
+        role="region"
+        aria-label="Data attributes and CSS variables"
+        class="mt-4 hidden overflow-x-auto rounded-[20px] bg-white sm:block"
+        style="border: 0.5px solid var(--color-line); box-shadow: var(--shadow-card);"
+      >
+        <table class="w-full border-collapse text-left text-[13px]">
+          <thead class="font-ui border-b-[0.5px] border-[var(--color-line)] bg-[var(--color-surface-alt)] text-[12px] font-semibold uppercase tracking-wider text-[var(--color-ink-mute)]">
             <tr>
-              <th class="px-4 py-2.5 font-semibold">Attribute / Variable</th>
-              <th class="px-4 py-2.5 font-semibold">Element</th>
-              <th class="px-4 py-2.5 font-semibold">Description</th>
+              <th scope="col" class="px-5 py-3">Attribute / Variable</th>
+              <th scope="col" class="px-5 py-3">Element</th>
+              <th scope="col" class="px-5 py-3">Description</th>
             </tr>
           </thead>
-          <tbody class="divide-y divide-[var(--rule)] bg-[var(--paper)]">
+          <tbody class="divide-y divide-[var(--color-line)]">
             {
               dataAttrs.map((row) => (
                 <tr>
-                  <td class="px-4 py-2.5 font-mono text-[var(--ink)]">{row.attr}</td>
-                  <td class="px-4 py-2.5 font-mono text-[11px] uppercase text-[var(--ink-muted)]">{row.el}</td>
-                  <td class="px-4 py-2.5 text-[var(--ink-body)]">{row.desc}</td>
+                  <td class="px-5 py-3 font-mono font-medium text-[var(--color-ink)]">{row.attr}</td>
+                  <td class="font-ui px-5 py-3 text-[12px] font-semibold text-[var(--color-ink-mute)]">{row.el}</td>
+                  <td class="px-5 py-3 text-[var(--color-ink-soft)]">{row.desc}</td>
                 </tr>
               ))
             }
@@ -264,57 +300,68 @@ import { dataAttrs, propsRows, shortcuts, stylingCss } from "../data/api.js";
       </div>
     </section>
 
-    <!-- 05 API Reference -->
-    <section id="api" class="mt-14 scroll-mt-28 sm:mt-20 md:scroll-mt-20">
-      <div class="mb-5 flex flex-wrap items-end justify-between gap-4 border-b border-[var(--rule-ink)] pb-3">
+    <!-- API Specification -->
+    <section id="api" class="scroll-mt-10 py-14 sm:py-20">
+      <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <span class="font-mono text-[11px] uppercase tracking-wider text-[var(--ink-muted)]">CH.05 // API SPECIFICATION</span>
-          <h2 class="mt-1 text-xl font-bold uppercase tracking-[-0.02em] text-[var(--ink)]">
-            Options &amp; Props
+          <span class="font-ui text-[12px] font-semibold uppercase tracking-[0.14em] text-[var(--color-ink-mute)]">
+            API Specification
+          </span>
+          <h2 class="mt-1.5 text-[clamp(2rem,4.5vw,3.5rem)] font-medium leading-[1.06] tracking-[-0.035em] text-[var(--color-ink)]">
+            Options &amp; props.
           </h2>
         </div>
-        <p class="max-w-md text-sm text-[var(--ink-body)]">
-          Shared options accepted by <code class="text-[var(--ink)]">Compare.Root</code> and <code class="text-[var(--ink)]">createCompareSlider</code>.
+        <p class="max-w-md text-[15px] leading-relaxed text-[var(--color-ink-soft)]">
+          Shared options accepted by <code class="text-[var(--color-ink)]">Compare.Root</code> and <code class="text-[var(--color-ink)]">createCompareSlider</code>.
         </p>
       </div>
 
-      <!-- Mobile Stacked Specimen Cards -->
-      <dl class="divide-y divide-[var(--rule)] border border-[var(--rule-ink)] bg-[var(--paper)] sm:hidden">
+      <!-- Mobile Cards -->
+      <dl
+        class="divide-y divide-[var(--color-line)] rounded-[20px] bg-white sm:hidden"
+        style="border: 0.5px solid var(--color-line); box-shadow: var(--shadow-card);"
+      >
         {
           propsRows.map((row) => (
-            <div class="p-3.5">
+            <div class="p-4">
               <div class="flex items-center justify-between gap-2">
-                <dt class="font-mono text-xs font-semibold text-[var(--ink)]">{row.name}</dt>
-                <dd class="shrink-0 border border-[var(--rule)] bg-[var(--paper-subtle)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--ink-muted)]">
+                <dt class="font-mono text-[13px] font-semibold text-[var(--color-ink)]">{row.name}</dt>
+                <dd class="shrink-0 rounded-full bg-[var(--color-surface-alt)] px-2.5 py-0.5 font-mono text-[11px] text-[var(--color-ink-mute)]" style="border: 0.5px solid var(--color-line);">
                   {row.defaultVal}
                 </dd>
               </div>
-              <dd class="mt-1 break-words font-mono text-[11px] text-[var(--ink-body)]">{row.type}</dd>
-              <dd class="mt-1.5 text-[13px] leading-relaxed text-[var(--ink-body)]">{row.desc}</dd>
+              <dd class="mt-1 break-words font-mono text-[12px] text-[var(--color-sky-deep)]">{row.type}</dd>
+              <dd class="mt-1.5 text-[14px] leading-relaxed text-[var(--color-ink-soft)]">{row.desc}</dd>
             </div>
           ))
         }
       </dl>
 
       <!-- Desktop Table -->
-      <div class="hidden overflow-x-auto border border-[var(--rule-ink)] sm:block">
-        <table class="w-full border-collapse text-left text-xs">
-          <thead class="border-b border-[var(--rule-ink)] bg-[var(--paper-subtle)] font-mono text-[11px] uppercase tracking-wider text-[var(--ink)]">
+      <div
+        tabindex="0"
+        role="region"
+        aria-label="Options and props"
+        class="hidden overflow-x-auto rounded-[20px] bg-white sm:block"
+        style="border: 0.5px solid var(--color-line); box-shadow: var(--shadow-card);"
+      >
+        <table class="w-full border-collapse text-left text-[13px]">
+          <thead class="font-ui border-b-[0.5px] border-[var(--color-line)] bg-[var(--color-surface-alt)] text-[12px] font-semibold uppercase tracking-wider text-[var(--color-ink-mute)]">
             <tr>
-              <th class="px-4 py-2.5 font-semibold">Prop</th>
-              <th class="px-4 py-2.5 font-semibold">Type</th>
-              <th class="px-4 py-2.5 font-semibold">Default</th>
-              <th class="px-4 py-2.5 font-semibold">Description</th>
+              <th scope="col" class="px-5 py-3">Prop</th>
+              <th scope="col" class="px-5 py-3">Type</th>
+              <th scope="col" class="px-5 py-3">Default</th>
+              <th scope="col" class="px-5 py-3">Description</th>
             </tr>
           </thead>
-          <tbody class="divide-y divide-[var(--rule)] bg-[var(--paper)]">
+          <tbody class="divide-y divide-[var(--color-line)]">
             {
               propsRows.map((row) => (
                 <tr>
-                  <td class="px-4 py-2.5 font-mono font-semibold text-[var(--ink)]">{row.name}</td>
-                  <td class="px-4 py-2.5 font-mono text-[var(--ink-body)]">{row.type}</td>
-                  <td class="px-4 py-2.5 font-mono text-[var(--ink-muted)]">{row.defaultVal}</td>
-                  <td class="px-4 py-2.5 text-[var(--ink-body)]">{row.desc}</td>
+                  <td class="px-5 py-3 font-mono font-semibold text-[var(--color-ink)]">{row.name}</td>
+                  <td class="px-5 py-3 font-mono text-[var(--color-sky-deep)]">{row.type}</td>
+                  <td class="px-5 py-3 font-mono text-[var(--color-ink-mute)]">{row.defaultVal}</td>
+                  <td class="px-5 py-3 text-[var(--color-ink-soft)]">{row.desc}</td>
                 </tr>
               ))
             }
@@ -323,71 +370,92 @@ import { dataAttrs, propsRows, shortcuts, stylingCss } from "../data/api.js";
       </div>
     </section>
 
-    <!-- 06 Keyboard Shortcuts -->
-    <section id="keyboard" class="mt-14 scroll-mt-28 sm:mt-20 md:scroll-mt-20">
-      <div class="mb-5 flex flex-wrap items-end justify-between gap-4 border-b border-[var(--rule-ink)] pb-3">
+    <!-- Accessibility & Keyboard -->
+    <section id="keyboard" class="scroll-mt-10 py-14 sm:py-20">
+      <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <span class="font-mono text-[11px] uppercase tracking-wider text-[var(--ink-muted)]">CH.06 // KEYBOARD MAP</span>
-          <h2 class="mt-1 text-xl font-bold uppercase tracking-[-0.02em] text-[var(--ink)]">
+          <span class="font-ui text-[12px] font-semibold uppercase tracking-[0.14em] text-[var(--color-ink-mute)]">
             Accessibility
+          </span>
+          <h2 class="mt-1.5 text-[clamp(2rem,4.5vw,3.5rem)] font-medium leading-[1.06] tracking-[-0.035em] text-[var(--color-ink)]">
+            Full keyboard support.
           </h2>
         </div>
-        <p class="max-w-md text-sm text-[var(--ink-body)]">
-          <code class="text-[var(--ink)]">Compare.Handle</code> renders with <code class="text-[var(--ink)]">role="slider"</code>, <code class="text-[var(--ink)]">aria-valuemin="0"</code>, <code class="text-[var(--ink)]">aria-valuemax="100"</code>, and <code class="text-[var(--ink)]">aria-valuenow</code>.
+        <p class="max-w-md text-[15px] leading-relaxed text-[var(--color-ink-soft)]">
+          <code class="text-[var(--color-ink)]">Compare.Handle</code> renders with <code class="text-[var(--color-ink)]">role="slider"</code>, <code class="text-[var(--color-ink)]">aria-valuemin="0"</code>, <code class="text-[var(--color-ink)]">aria-valuemax="100"</code>, and <code class="text-[var(--color-ink)]">aria-valuenow</code>.
         </p>
       </div>
 
-      <!-- Mobile Stacked Specimen Cards -->
-      <dl class="divide-y divide-[var(--rule)] border border-[var(--rule-ink)] bg-[var(--paper)] sm:hidden">
+      <div
+        class="divide-y divide-[var(--color-line)] rounded-[20px] bg-white"
+        style="border: 0.5px solid var(--color-line); box-shadow: var(--shadow-card);"
+      >
         {
           shortcuts.map((row) => (
-            <div class="p-3.5">
-              <dt>
-                <kbd class="inline-block border border-[var(--rule-ink)] bg-[var(--paper-subtle)] px-2 py-0.5 font-mono text-[11px] text-[var(--ink)]">
-                  {row.keys}
-                </kbd>
-              </dt>
-              <dd class="mt-1.5 text-[13px] leading-relaxed text-[var(--ink-body)]">{row.action}</dd>
+            <div class="flex flex-col justify-between gap-2 px-5 py-4 sm:flex-row sm:items-center">
+              <kbd class="inline-block w-fit rounded-full bg-[var(--color-surface-alt)] px-3 py-1 font-mono text-[12px] font-semibold text-[var(--color-ink)]" style="border: 0.5px solid var(--color-line);">
+                {row.keys}
+              </kbd>
+              <span class="text-[14px] text-[var(--color-ink-soft)] sm:text-right">{row.action}</span>
             </div>
           ))
         }
-      </dl>
-
-      <!-- Desktop Table -->
-      <div class="hidden overflow-x-auto border border-[var(--rule-ink)] sm:block">
-        <table class="w-full border-collapse text-left text-xs">
-          <thead class="border-b border-[var(--rule-ink)] bg-[var(--paper-subtle)] font-mono text-[11px] uppercase tracking-wider text-[var(--ink)]">
-            <tr>
-              <th class="px-4 py-2.5 font-semibold">Key</th>
-              <th class="px-4 py-2.5 font-semibold">Action</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-[var(--rule)] bg-[var(--paper)]">
-            {
-              shortcuts.map((row) => (
-                <tr>
-                  <td class="px-4 py-2.5">
-                    <kbd class="border border-[var(--rule-ink)] bg-[var(--paper-subtle)] px-2 py-0.5 font-mono text-[11px] text-[var(--ink)]">
-                      {row.keys}
-                    </kbd>
-                  </td>
-                  <td class="px-4 py-2.5 text-[var(--ink-body)]">{row.action}</td>
-                </tr>
-              ))
-            }
-          </tbody>
-        </table>
       </div>
     </section>
   </main>
 
-  <footer class="safe-pb border-t border-[var(--rule-ink)] bg-[var(--paper)] py-6 sm:py-8">
-    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 font-mono text-[11px] uppercase tracking-wider text-[var(--ink-muted)] sm:px-5">
-      <span>COMPAIR — MICROGRAPHICS SPECIMEN DOCS</span>
-      <div class="flex items-center gap-4">
-        <a href="/llms.txt" class="transition-colors hover:text-[var(--ink)]">LLMS.TXT</a>
-        <a href="/llms-full.txt" class="transition-colors hover:text-[var(--ink)]">LLMS-FULL.TXT</a>
-        <span>END OF SHEET / PL. 06</span>
+  <!-- Closing CTA & Directory Footer -->
+  <footer class="safe-pb border-t-[0.5px] border-[var(--color-line)] bg-[var(--color-page)] pt-16 sm:pt-24">
+    <div class="mx-auto max-w-[1240px] px-4 sm:px-8">
+      <div class="max-w-3xl">
+        <h2 class="text-[clamp(2.4rem,6vw,4.75rem)] font-medium leading-[1.06] tracking-[-0.035em] text-[var(--color-ink)]">
+          Ready to build a better comparison?
+        </h2>
+        <div class="mt-7 flex flex-wrap items-center gap-3">
+          <a
+            href="#frameworks"
+            class="font-ui inline-flex min-h-[46px] items-center rounded-full bg-[var(--color-action)] px-6 py-2.5 text-[15px] font-semibold text-white transition-[background-color,transform] duration-150 hover:bg-[var(--color-action-hover)] active:scale-[0.98]"
+          >
+            Quick start
+          </a>
+          <a
+            href="/llms-full.txt"
+            class="font-ui inline-flex min-h-[46px] items-center rounded-full bg-white px-6 py-2.5 text-[15px] font-semibold text-[var(--color-ink)] transition-colors hover:bg-[var(--color-surface-alt)]"
+            style="border: 0.5px solid var(--color-line); box-shadow: var(--shadow-card);"
+          >
+            /llms-full.txt
+          </a>
+        </div>
+      </div>
+
+      <div class="mt-16 grid gap-8 border-t-[0.5px] border-[var(--color-line)] py-10 sm:grid-cols-2">
+        <div>
+          <div class="font-ui text-[12px] font-semibold uppercase tracking-[0.12em] text-[var(--color-ink-mute)]">
+            Packages
+          </div>
+          <div class="font-ui mt-3 flex flex-wrap gap-x-5 gap-y-2 text-[14px] font-medium text-[var(--color-ink-soft)]">
+            <a href="#frameworks" class="transition-colors hover:text-[var(--color-ink)]">@compair/svelte</a>
+            <a href="#frameworks" class="transition-colors hover:text-[var(--color-ink)]">@compair/react</a>
+            <a href="#frameworks" class="transition-colors hover:text-[var(--color-ink)]">@compair/vue</a>
+            <a href="#frameworks" class="transition-colors hover:text-[var(--color-ink)]">@compair/solid</a>
+            <a href="#frameworks" class="transition-colors hover:text-[var(--color-ink)]">@compair/core</a>
+          </div>
+        </div>
+
+        <div>
+          <div class="font-ui text-[12px] font-semibold uppercase tracking-[0.12em] text-[var(--color-ink-mute)]">
+            Resources
+          </div>
+          <div class="font-ui mt-3 flex flex-wrap gap-x-5 gap-y-2 text-[14px] font-medium text-[var(--color-ink-soft)]">
+            <a href="/llms.txt" class="transition-colors hover:text-[var(--color-ink)]">llms.txt</a>
+            <a href="/llms-full.txt" class="transition-colors hover:text-[var(--color-ink)]">llms-full.txt</a>
+            <a href="https://github.com/richhost/compair" class="transition-colors hover:text-[var(--color-ink)]">GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="font-ui pb-8 text-[13px] text-[var(--color-ink-mute)]">
+        © 2026 compair — Headless compare slider primitives.
       </div>
     </div>
   </footer>

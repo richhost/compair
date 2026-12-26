@@ -5,6 +5,7 @@ export type {
   CompareSliderInstance,
   CompareSliderOptions,
   CompareSliderState,
+  DividerAttrs,
   DragMode,
   HandleAttrs,
   Orientation,

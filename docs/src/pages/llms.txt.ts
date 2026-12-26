@@ -12,7 +12,10 @@ export const GET: APIRoute = () => {
     "",
     "## Full Documentation",
     "- [Full Markdown Reference](/llms-full.txt): Complete API, examples for all 5 packages, touch arbitration, styling contract, and keyboard map",
-    "- [Interactive Docs](/): Live specimen demo and visual reference",
+    "- [Interactive Docs](/): Live showcase, interactive studio, and visual reference",
+    "",
+    "## Compound Parts",
+    "- `Compare.Root`, `Compare.Before`, `Compare.After`, `Compare.Divider` (optional unclamped split line), `Compare.Handle` (clamped by optional `--handle-inset`)",
     "",
     "## Packages",
     ...packages.map(

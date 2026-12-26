@@ -30,6 +30,8 @@ export type CompareBeforeProps = HTMLAttributes<HTMLDivElement>;
 
 export type CompareAfterProps = HTMLAttributes<HTMLDivElement>;
 
+export type CompareDividerProps = HTMLAttributes<HTMLDivElement>;
+
 export type CompareHandleProps = Omit<HTMLAttributes<HTMLDivElement>, "children"> & {
   /** Optional custom handle content or render function receiving the current state. */
   children?: ReactNode | ((state: CompareSliderState) => ReactNode);

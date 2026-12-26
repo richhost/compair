@@ -1,6 +1,6 @@
 {
   "name": "@compair/vue",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Pure headless Vue 3 compare slider compound primitives built on @compair/core",
   "type": "module",
   "license": "MIT",
